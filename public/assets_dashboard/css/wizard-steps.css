@@ -1,0 +1,89 @@
+/* Wizard Steps CSS */
+.stepper {
+    margin-bottom: 20px;
+}
+
+.step {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    position: relative;
+}
+
+.step::after {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #e0e0e0;
+    z-index: 1;
+}
+
+.step > div {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    margin: 0 10px;
+    display: flex;
+    align-items: center;
+}
+
+.step-left {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+}
+
+.step-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.active .circle {
+    background-color: #007bff;
+    color: white;
+}
+
+.passive .circle {
+    background-color: #e0e0e0;
+    color: #666;
+}
+
+.title {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.active .title {
+    color: #007bff;
+}
+
+.description {
+    font-size: 12px;
+    color: #666;
+}
+
+.active .description {
+    color: #007bff;
+}

@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('tournament_contacts', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedInteger('tournament_id');
+            $table->string('contact_option', 30); // 1-10 for different contact types
+            $table->string('contact_value', 90); // The actual contact info
+            $table->integer('sort_order')->default(0); // For ordering contacts
+            $table->timestamps();
+            
+            $table->foreign('tournament_id')->references('id')->on('tournaments')->onDelete('cascade');
+            $table->index(['tournament_id', 'sort_order']);
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('tournament_contacts');
+    }
+};

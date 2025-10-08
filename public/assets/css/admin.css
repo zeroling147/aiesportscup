@@ -1,0 +1,286 @@
+/* Form Labels - Ensure proper visibility */
+.form-group label,
+.form-label,
+label {
+    color: #191919 !important;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+/* Override any table styles affecting form labels */
+.card-body label,
+.container-fluid label,
+.form-control + label,
+form label {
+    color: #191919 !important;
+}
+
+/* Ensure blog form labels are visible */
+.blog-form label,
+#add_blog label {
+    color: #191919 !important;
+}
+.floatright{
+    float:right;
+}
+
+/* Form Labels - Ensure proper visibility */
+.form-group label,
+.form-label,
+label {
+    color: #191919 !important;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+/* Override any table styles affecting form labels */
+.card-body label,
+.container-fluid label,
+.form-control + label,
+.dataTables_info,.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6,
+form label {
+    color: #191919 !important;
+}
+.nav-link:hover{
+    color: #1e237d !important;
+}
+
+.floatright{
+    float: right;
+}
+
+.table th {
+    color: #191919 ;
+}
+.table td {
+    color: #191919 ;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice__display{
+    color: #191919 ; 
+}
+.dropdown-menu,.dropdown-user-info{
+    background: white;
+    border-color: white;
+}
+.dropdown-menu .dropdown-item:hover{
+    background-color: #f8f8f8;
+}
+
+/* ============================================
+   MINIMALISTIC WITHDRAW REQUEST STYLES  
+   ============================================ */
+
+/* Clean card shadows */
+.card.shadow-sm {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+    border: 1px solid #e9ecef !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .fs-2 {
+        font-size: 1.75rem !important;
+    }
+}
+
+/* ============================================
+   BREADCRUMB NAVIGATION STYLES  
+   ============================================ */
+
+/* Main breadcrumb container */
+.section-header-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    background: transparent;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+/* Individual breadcrumb items */
+.breadcrumb-item {
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: #6c757d;
+    position: relative;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Add separators between breadcrumb items */
+.breadcrumb-item + .breadcrumb-item::before {
+    content: "/";
+    display: inline-block;
+    padding: 0 0.75rem;
+    color: #dee2e6;
+    font-weight: 300;
+}
+
+/* Breadcrumb links */
+.breadcrumb-item a {
+    color: #495057;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* Hover effects for links */
+.breadcrumb-item a:hover {
+    color: #007bff;
+    background-color: #f8f9fa;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+/* Active breadcrumb item */
+.breadcrumb-item.active {
+    color: #343a40;
+    font-weight: 600;
+    padding: 0.25rem 0.5rem;
+    background-color: #e9ecef;
+    border-radius: 4px;
+    position: relative;
+}
+
+/* Active item subtle highlight */
+.breadcrumb-item.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 20px;
+    height: 2px;
+    background-color: #007bff;
+    border-radius: 1px;
+    transform: translateX(-50%);
+}
+
+/* First item special styling (Home/Dashboard) */
+.breadcrumb-item:first-child a {
+    padding-left: 0;
+}
+
+.breadcrumb-item:first-child a::before {
+    content: "🏠";
+    margin-right: 0.5rem;
+    font-size: 0.75rem;
+}
+
+
+
+/* Mobile responsive breadcrumbs */
+@media (max-width: 768px) {
+    .section-header-breadcrumb {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+    
+    .breadcrumb-item {
+        font-size: 0.8rem;
+    }
+    
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: "↳";
+        padding: 0 0.5rem 0 0;
+        color: #007bff;
+    }
+    
+    .breadcrumb-item:not(:first-child) {
+        margin-left: 1rem;
+    }
+}
+
+/* Small screens - stack vertically */
+@media (max-width: 576px) {
+    .section-header-breadcrumb {
+        margin-bottom: 1rem;
+    }
+    
+    .breadcrumb-item {
+        font-size: 0.75rem;
+        margin-bottom: 0.125rem;
+    }
+    
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: "";
+        padding: 0;
+    }
+    
+    .breadcrumb-item:not(:first-child)::before {
+        content: "└─";
+        color: #6c757d;
+        margin-right: 0.5rem;
+    }
+}
+
+/* Dark theme support (if needed) */
+@media (prefers-color-scheme: dark) {
+    .breadcrumb-item {
+        color: #adb5bd;
+    }
+    
+    .breadcrumb-item a {
+        color: #dee2e6;
+    }
+    
+    .breadcrumb-item a:hover {
+        color: #80bdff;
+        background-color: #343a40;
+    }
+    
+    .breadcrumb-item.active {
+        color: #f8f9fa;
+        background-color: #495057;
+    }
+    
+    .breadcrumb-item + .breadcrumb-item::before {
+        color: #6c757d;
+    }
+}
+
+/* Animation for breadcrumb items on page load */
+.breadcrumb-item {
+    opacity: 0;
+    transform: translateX(-10px);
+    animation: breadcrumbFadeIn 0.3s ease-out forwards;
+}
+
+.breadcrumb-item:nth-child(1) { animation-delay: 0.1s; }
+.breadcrumb-item:nth-child(2) { animation-delay: 0.2s; }
+.breadcrumb-item:nth-child(3) { animation-delay: 0.3s; }
+.breadcrumb-item:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes breadcrumbFadeIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Accessibility improvements */
+.breadcrumb-item a:focus {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Print styles */
+@media print {
+    .section-header-breadcrumb {
+        display: none;
+    }
+}
