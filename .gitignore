@@ -47,6 +47,8 @@ ehthumbs.db
 Thumbs.db
 
 # Sensitive files
+config/firebase_credentials.json
+*.json
 
 # Test files and debug files
 test_*.php
