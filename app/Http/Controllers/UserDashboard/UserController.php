@@ -241,7 +241,7 @@ class UserController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => '支付设置已更新成功'
+            'message' => 'Payment settings updated successfully'
         ]);
     }
 
@@ -287,14 +287,14 @@ class UserController extends Controller
             } catch (\Exception $e) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Stripe错误: ' . $e->getMessage()
+                    'message' => 'Stripe error: ' . $e->getMessage()
                 ]);
             }
         } elseif ($method === 'paypal') {
             // PayPal integration would go here
             return response()->json([
                 'success' => false,
-                'message' => 'PayPal充值功能正在开发中'
+                'message' => 'PayPal deposit feature is under development'
             ]);
         }
     }
@@ -319,14 +319,14 @@ class UserController extends Controller
         if ($amount > $userWallet) {
             return response()->json([
                 'success' => false,
-                'message' => '余额不足'
+                'message' => 'Insufficient balance'
             ]);
         }
 
         if ($amount < $minimum_withdraw) {
             return response()->json([
                 'success' => false,
-                'message' => '最小提现金额为 $' . $minimum_withdraw
+                'message' => 'Minimum withdrawal amount is $' . $minimum_withdraw
             ]);
         }
 
@@ -348,7 +348,7 @@ class UserController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => '提现请求已提交，等待审核'
+            'message' => 'Withdrawal request submitted, awaiting review'
         ]);
     }
     public function portfolios(Request $request)
@@ -436,7 +436,7 @@ class UserController extends Controller
         if (!Hash::check($request->current_password, $user->password)) {
             return response()->json([
                 'success' => false,
-                'message' => '当前密码不正确'
+                'message' => 'Current password is incorrect'
             ]);
         }
 
@@ -446,7 +446,7 @@ class UserController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => '密码修改成功'
+            'message' => 'Password updated successfully'
         ]);
     }
     

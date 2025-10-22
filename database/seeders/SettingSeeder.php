@@ -15,8 +15,8 @@ class SettingSeeder extends Seeder
     public function run()
     {
         // General Settings
-        $this->createSetting('site_name', 'Bractix', 'public');
-        $this->createSetting('site_description', 'Bractix - Tournament Management System', 'public');
+        $this->createSetting('site_name', 'AI ESPORTS MASTERCUP', 'public');
+        $this->createSetting('site_description', 'AI ESPORTS MASTERCUP - Tournament Management System', 'public');
         $this->createSetting('site_keywords', 'tournament, gaming, esports, brackets', 'public');
         $this->createSetting('site_url', env('APP_URL', 'http://localhost'), 'public');
         $this->createSetting('timezone', 'UTC', 'public');
@@ -37,19 +37,19 @@ class SettingSeeder extends Seeder
         $this->createSetting('mail_username', '', 'private');
         $this->createSetting('mail_password', '', 'private');
         $this->createSetting('mail_encryption', 'tls', 'private');
-        $this->createSetting('mail_from_address', 'noreply@example.com', 'private');
-        $this->createSetting('mail_from_name', 'Bractix', 'private');
+        $this->createSetting('mail_from_address', 'vn@aiesportsmastercup.com', 'private');
+        $this->createSetting('mail_from_name', 'AI ESPORTS MASTERCUP', 'private');
         
         // Email Template Settings
-        $this->createSetting('welcome_email_subject', 'Welcome to Bractix', 'public');
-        $this->createSetting('welcome_email_content', 'Hello {name}, Welcome to Bractix!', 'public');
+        $this->createSetting('welcome_email_subject', 'Welcome to AI ESPORTS MASTERCUP', 'public');
+        $this->createSetting('welcome_email_content', 'Hello {name}, Welcome to AI ESPORTS MASTERCUP!', 'public');
         $this->createSetting('order_email_subject', 'Your Order Confirmation', 'public');
         $this->createSetting('order_email_content', 'Thank you for your order. Your order ID is {order_id}.', 'public');
         $this->createSetting('password_reset_subject', 'Reset Your Password', 'public');
         $this->createSetting('password_reset_content', 'Click here to reset your password: {reset_link}', 'public');
         $this->createSetting('verification_email_subject', 'Verify Your Email Address', 'public');
         $this->createSetting('verification_email_content', 'Please click on the link to verify your email: {verification_link}', 'public');
-        $this->createSetting('email_footer_text', 'Copyright © ' . date('Y') . ' Bractix. All rights reserved.', 'public');
+        $this->createSetting('email_footer_text', 'Copyright © ' . date('Y') . ' AI ESPORTS MASTERCUP. All rights reserved.', 'public');
         $this->createSetting('include_social_media', 'true', 'public');
         
         // SMS Settings

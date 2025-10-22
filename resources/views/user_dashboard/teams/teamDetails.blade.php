@@ -106,6 +106,81 @@
                                 <div class="team-about p-3 bg-light rounded mb-3">
                                     <p class="mb-0">{{ $teamdetails->about ?: 'No team description available.' }}</p>
                                 </div>
+
+                                <!-- Social Media Section -->
+                                <h5 class="mb-2 d-flex align-items-center">
+                                    <i class="fas fa-share-alt me-2 text-primary"></i>
+                                    Social Media Links
+                                    @if($teamdetails->captain == Auth::id())
+                                        <button class="btn btn-sm btn-outline-primary ms-auto" data-bs-toggle="modal" data-bs-target="#socialMediaModal">
+                                            <i class="fas fa-edit me-1"></i> Edit Social Media
+                                        </button>
+                                    @endif
+                                </h5>
+                                <div class="social-media-links p-3 bg-light rounded mb-3">
+                                    <div class="row">
+                                        @if($teamdetails->discord)
+                                            <div class="col-md-6 mb-2">
+                                                <a href="{{ $teamdetails->discord }}" target="_blank" class="btn btn-outline-primary btn-sm w-100">
+                                                    <i class="fab fa-discord me-2"></i> Discord
+                                                </a>
+                                            </div>
+                                        @endif
+                                        @if($teamdetails->twitter)
+                                            <div class="col-md-6 mb-2">
+                                                <a href="{{ $teamdetails->twitter }}" target="_blank" class="btn btn-outline-info btn-sm w-100">
+                                                    <i class="fab fa-twitter me-2"></i> Twitter
+                                                </a>
+                                            </div>
+                                        @endif
+                                        @if($teamdetails->twitch)
+                                            <div class="col-md-6 mb-2">
+                                                <a href="{{ $teamdetails->twitch }}" target="_blank" class="btn btn-outline-purple btn-sm w-100" style="color: #9146ff; border-color: #9146ff;">
+                                                    <i class="fab fa-twitch me-2"></i> Twitch
+                                                </a>
+                                            </div>
+                                        @endif
+                                        @if($teamdetails->youtube)
+                                            <div class="col-md-6 mb-2">
+                                                <a href="{{ $teamdetails->youtube }}" target="_blank" class="btn btn-outline-danger btn-sm w-100">
+                                                    <i class="fab fa-youtube me-2"></i> YouTube
+                                                </a>
+                                            </div>
+                                        @endif
+                                        @if($teamdetails->instagram)
+                                            <div class="col-md-6 mb-2">
+                                                <a href="{{ $teamdetails->instagram }}" target="_blank" class="btn btn-outline-warning btn-sm w-100" style="color: #e4405f; border-color: #e4405f;">
+                                                    <i class="fab fa-instagram me-2"></i> Instagram
+                                                </a>
+                                            </div>
+                                        @endif
+                                        @if($teamdetails->facebook)
+                                            <div class="col-md-6 mb-2">
+                                                <a href="{{ $teamdetails->facebook }}" target="_blank" class="btn btn-outline-primary btn-sm w-100" style="background-color: #1877f2; border-color: #1877f2; color: white;">
+                                                    <i class="fab fa-facebook me-2"></i> Facebook
+                                                </a>
+                                            </div>
+                                        @endif
+                                        @if($teamdetails->website)
+                                            <div class="col-md-6 mb-2">
+                                                <a href="{{ $teamdetails->website }}" target="_blank" class="btn btn-outline-secondary btn-sm w-100">
+                                                    <i class="fas fa-globe me-2"></i> Website
+                                                </a>
+                                            </div>
+                                        @endif
+                                        @if(!$teamdetails->discord && !$teamdetails->twitter && !$teamdetails->twitch && !$teamdetails->youtube && !$teamdetails->instagram && !$teamdetails->facebook && !$teamdetails->website)
+                                            <div class="col-12">
+                                                <p class="text-muted mb-0">
+                                                    <i class="fas fa-info-circle me-2"></i>
+                                                    No social media links added yet.
+                                                    @if($teamdetails->captain == Auth::id())
+                                                        Click "Edit Social Media" to add links.
+                                                    @endif
+                                                </p>
+                                            </div>
+                                        @endif
+                                    </div>
+                                </div>
                                 @if($teamdetails->captain == Auth::id())
                                 <div class="team-captain-controls mt-4">
                                     <h5 class="mb-3 d-flex align-items-center">
@@ -287,6 +362,87 @@
                     </button>
                     <button type="submit" class="btn btn-primary">
                         <i class="fas fa-paper-plane"></i> Send Invitation
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Social Media Modal -->
+<div class="modal fade" id="socialMediaModal" tabindex="-1" aria-labelledby="socialMediaModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-gradient-primary text-white">
+                <h5 class="modal-title" id="socialMediaModalLabel">
+                    <i class="fas fa-share-alt me-2"></i> Edit Social Media Links
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="socialMediaForm" method="post" action="{{ route('dashboard.updateTeam') }}">
+                <div class="modal-body p-4">
+                    @csrf
+                    <input type="hidden" name="team_id" value="{{ $team_id }}">
+                    <input type="hidden" name="name" value="{{ $teamdetails->name }}">
+                    <input type="hidden" name="about" value="{{ $teamdetails->about }}">
+                    <input type="hidden" name="game_id" value="{{ $teamdetails->game_id }}">
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="discord" class="form-label fw-bold">
+                                <i class="fab fa-discord me-1 text-primary"></i> Discord
+                            </label>
+                            <input type="url" class="form-control" id="discord" name="discord" value="{{ $teamdetails->discord }}" placeholder="https://discord.gg/...">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="twitter" class="form-label fw-bold">
+                                <i class="fab fa-twitter me-1 text-info"></i> Twitter
+                            </label>
+                            <input type="url" class="form-control" id="twitter" name="twitter" value="{{ $teamdetails->twitter }}" placeholder="https://twitter.com/...">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="twitch" class="form-label fw-bold">
+                                <i class="fab fa-twitch me-1" style="color: #9146ff;"></i> Twitch
+                            </label>
+                            <input type="url" class="form-control" id="twitch" name="twitch" value="{{ $teamdetails->twitch }}" placeholder="https://twitch.tv/...">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="youtube" class="form-label fw-bold">
+                                <i class="fab fa-youtube me-1 text-danger"></i> YouTube
+                            </label>
+                            <input type="url" class="form-control" id="youtube" name="youtube" value="{{ $teamdetails->youtube }}" placeholder="https://youtube.com/...">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="instagram" class="form-label fw-bold">
+                                <i class="fab fa-instagram me-1" style="color: #e4405f;"></i> Instagram
+                            </label>
+                            <input type="url" class="form-control" id="instagram" name="instagram" value="{{ $teamdetails->instagram }}" placeholder="https://instagram.com/...">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="facebook" class="form-label fw-bold">
+                                <i class="fab fa-facebook me-1" style="color: #1877f2;"></i> Facebook
+                            </label>
+                            <input type="url" class="form-control" id="facebook" name="facebook" value="{{ $teamdetails->facebook }}" placeholder="https://facebook.com/...">
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label for="website" class="form-label fw-bold">
+                                <i class="fas fa-globe me-1 text-secondary"></i> Website
+                            </label>
+                            <input type="url" class="form-control" id="website" name="website" value="{{ $teamdetails->website }}" placeholder="https://yourteamwebsite.com">
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Note:</strong> Leave fields empty to remove social media links. All URLs will be validated before saving.
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times-circle"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Changes
                     </button>
                 </div>
             </form>
@@ -724,6 +880,65 @@
                 placeholder: 'Search for players',
                 minimumInputLength: 2,
                 templateResult: formatPlayer
+            });
+        });
+
+        // Social Media Form Handling
+        $('#socialMediaForm').submit(function(event) {
+            event.preventDefault();
+            var formData = $(this).serialize();
+
+            // Show loading state
+            var submitBtn = $(this).find('button[type="submit"]');
+            var originalBtnText = submitBtn.html();
+            submitBtn.html('<i class="fas fa-spinner fa-spin"></i> Saving...').prop('disabled', true);
+
+            $.ajax({
+                url: "{{ route('dashboard.updateTeam') }}",
+                type: 'POST',
+                data: formData,
+                success: function(response) {
+                    if (response.status == 200 || response.success) {
+                        Swal.fire({
+                            icon: "success",
+                            title: "Success",
+                            text: "Social media links updated successfully!",
+                            showConfirmButton: true,
+                            timer: 3000
+                        }).then(() => {
+                            window.location.reload();
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: response.message || "Failed to update social media links",
+                            showConfirmButton: true,
+                            timer: 3000
+                        });
+                        // Reset button
+                        submitBtn.html(originalBtnText).prop('disabled', false);
+                    }
+                },
+                error: function(xhr) {
+                    let errorMsg = 'An error occurred. Please try again.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMsg = xhr.responseJSON.message;
+                    } else if (xhr.responseJSON && xhr.responseJSON.errors) {
+                        // Handle validation errors
+                        let errors = xhr.responseJSON.errors;
+                        errorMsg = Object.values(errors).flat().join('\n');
+                    }
+
+                    Swal.fire({
+                        icon: "error",
+                        title: "Server Error",
+                        text: errorMsg,
+                        showConfirmButton: true
+                    });
+                    // Reset button
+                    submitBtn.html(originalBtnText).prop('disabled', false);
+                }
             });
         });
     });

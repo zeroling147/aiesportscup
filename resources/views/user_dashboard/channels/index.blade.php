@@ -245,7 +245,7 @@
 @section('scripts')
 <script>
 $(document).ready(function() {
-    // 创建频道
+    // Create channel
     $('#createChannelBtn').click(function() {
         var formData = new FormData($('#createChannelForm')[0]);
         
@@ -274,7 +274,7 @@ $(document).ready(function() {
         });
     });
 
-    // 编辑频道按钮点击
+    // Edit channel button click
     $('.edit-channel-btn').click(function() {
         var channelId = $(this).data('channel-id');
         var channelName = $(this).data('channel-name');
@@ -289,7 +289,7 @@ $(document).ready(function() {
         $('#editChannelModal').modal('show');
     });
 
-    // 更新频道
+    // Update channel
     $('#updateChannelBtn').click(function() {
         var channelId = $('#editChannelId').val();
         var formData = new FormData($('#editChannelForm')[0]);
@@ -319,7 +319,7 @@ $(document).ready(function() {
         });
     });
 
-    // 删除频道按钮点击
+    // Delete channel button click
     $('.delete-channel-btn').click(function() {
         var channelId = $(this).data('channel-id');
         var channelName = $(this).data('channel-name');

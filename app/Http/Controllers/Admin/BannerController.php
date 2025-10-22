@@ -106,7 +106,7 @@ class BannerController extends Controller
     
     public function updateOrder(Request $request)
     {
-        // 添加详细的调试日志
+        // Add detailed debug logging
         \Log::info('Banner updateOrder called', [
             'user_id' => auth()->id(),
             'user_authenticated' => auth()->check(),
@@ -117,7 +117,7 @@ class BannerController extends Controller
             'timestamp' => now()->toISOString()
         ]);
 
-        // 检查用户认证
+        // Check user authentication
         if (!auth()->check()) {
             \Log::warning('Unauthenticated user trying to access updateOrder');
             return response()->json([
@@ -133,7 +133,7 @@ class BannerController extends Controller
             ]);
             
             $ids = explode(',', $request->input('ids'));
-            $ids = array_filter($ids); // 移除空值
+            $ids = array_filter($ids); // Remove empty values
             
             if (empty($ids)) {
                 return response()->json([
@@ -145,7 +145,7 @@ class BannerController extends Controller
             \DB::beginTransaction();
             
             foreach ($ids as $index => $id) {
-                $sortOrder = $index + 1; // 从1开始排序
+                $sortOrder = $index + 1; // Start sorting from 1
                 
                 Banner::where('id', $id)->update(['sort_order' => $sortOrder]);
             }

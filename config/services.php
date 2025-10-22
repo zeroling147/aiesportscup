@@ -21,9 +21,9 @@ return [
         'scheme' => 'https',
     ],
     'google' => [
-        'client_id' => config('google_client_id'),// env('GOOGLE_CLIENT_ID'),
-        'client_secret' => config('google_client_secret'),// env('GOOGLE_CLIENT_SECRET'),
-        'redirect'      => 'https://bracktix.sadacode.com/google/callback/',
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI'),
     ],
 
 

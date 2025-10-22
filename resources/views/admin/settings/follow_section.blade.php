@@ -49,7 +49,7 @@
                                     <div class="col-sm-6 col-md-9">
                                         <div class="custom-file">
                                             <input type="file" name="background_image" class="custom-file-input" id="background_image">
-                                            <label class="custom-file-label" for="background_image">{{ __('Choose file') }}</label>
+                                            <label class="custom-file-label" for="background_image">Choose File</label>
                                         </div>
                                         <small class="form-text text-muted">{{ __('Recommended size: 1920x600px') }}</small>
                                         
@@ -173,77 +173,90 @@
 @push('scripts')
 <script>
     $(document).ready(function() {
-        // Handle file input display
+        // Force all file labels to show English text
+        $('.custom-file-label').each(function() {
+            if (!$(this).hasClass('selected')) {
+                $(this).html('Choose File');
+            }
+        });
+        
+        // Handle file input display - Force English text
         $('.custom-file-input').on('change', function() {
             let fileName = $(this).val().split('\\').pop();
-            $(this).next('.custom-file-label').addClass("selected").html(fileName);
-        });
-        
-        // Add new social icon
-        $('#add-social').on('click', function() {
-            let socialCount = $('.social-row').length;
-            let newIndex = socialCount;
-            
-            let newSocial = `
-                <div class="social-row mb-3 p-3 border rounded">
-                    <div class="form-row">
-                        <div class="col-md-3">
-                            <label>{{ __('Platform') }}</label>
-                            <select name="social_icons[${newIndex}][platform]" class="form-control">
-                                <option value="Twitter">{{ __('Twitter') }}</option>
-                                <option value="Facebook">{{ __('Facebook') }}</option>
-                                <option value="Instagram">{{ __('Instagram') }}</option>
-                                <option value="YouTube">{{ __('YouTube') }}</option>
-                                <option value="Discord">{{ __('Discord') }}</option>
-                                <option value="LinkedIn">{{ __('LinkedIn') }}</option>
-                                <option value="Twitch">{{ __('Twitch') }}</option>
-                                <option value="TikTok">{{ __('TikTok') }}</option>
-                                <option value="Other">{{ __('Other') }}</option>
-                            </select>
-                        </div>
-                        <div class="col-md-3">
-                            <label>{{ __('Icon') }}</label>
-                            <select name="social_icons[${newIndex}][icon]" class="form-control">
-                                <option value="fab fa-twitter">{{ __('Twitter') }}</option>
-                                <option value="fab fa-facebook-f">{{ __('Facebook') }}</option>
-                                <option value="fab fa-instagram">{{ __('Instagram') }}</option>
-                                <option value="fab fa-youtube">{{ __('YouTube') }}</option>
-                                <option value="fab fa-discord">{{ __('Discord') }}</option>
-                                <option value="fab fa-linkedin-in">{{ __('LinkedIn') }}</option>
-                                <option value="fab fa-twitch">{{ __('Twitch') }}</option>
-                                <option value="fab fa-tiktok">{{ __('TikTok') }}</option>
-                                <option value="fas fa-link">{{ __('Link') }}</option>
-                            </select>
-                        </div>
-                        <div class="col-md-5">
-                            <label>{{ __('URL') }}</label>
-                            <input type="url" name="social_icons[${newIndex}][url]" class="form-control" value="">
-                        </div>
-                        <div class="col-md-1 d-flex align-items-end">
-                            <button type="button" class="btn btn-danger remove-social">
-                                <i class="fas fa-times"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `;
-            
-            $('#social-icons-container').append(newSocial);
-        });
-        
-        // Remove social icon
-        $(document).on('click', '.remove-social', function() {
-            if (!$(this).prop('disabled')) {
-                $(this).closest('.social-row').remove();
-                
-                // Re-index the remaining social icons
-                $('.social-row').each(function(index) {
-                    $(this).find('select[name^="social_icons"][name$="[platform]"]').attr('name', `social_icons[${index}][platform]`);
-                    $(this).find('select[name^="social_icons"][name$="[icon]"]').attr('name', `social_icons[${index}][icon]`);
-                    $(this).find('input[name^="social_icons"][name$="[url]"]').attr('name', `social_icons[${index}][url]`);
-                });
+            if (fileName) {
+                $(this).next('.custom-file-label').addClass("selected").html(fileName);
+            } else {
+                $(this).next('.custom-file-label').removeClass("selected").html('Choose File');
             }
         });
     });
 </script>
-@endpush 
+@endpush
+
+// Add new social icon
+$('#add-social').on('click', function() {
+    let socialCount = $('.social-row').length;
+    let newIndex = socialCount;
+    
+    let newSocial = `
+        <div class="social-row mb-3 p-3 border rounded">
+            <div class="form-row">
+                <div class="col-md-3">
+                    <label>{{ __('Platform') }}</label>
+                    <select name="social_icons[${newIndex}][platform]" class="form-control">
+                        <option value="Twitter">{{ __('Twitter') }}</option>
+                        <option value="Facebook">{{ __('Facebook') }}</option>
+                        <option value="Instagram">{{ __('Instagram') }}</option>
+                        <option value="YouTube">{{ __('YouTube') }}</option>
+                        <option value="Discord">{{ __('Discord') }}</option>
+                        <option value="LinkedIn">{{ __('LinkedIn') }}</option>
+                        <option value="Twitch">{{ __('Twitch') }}</option>
+                        <option value="TikTok">{{ __('TikTok') }}</option>
+                        <option value="Other">{{ __('Other') }}</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label>{{ __('Icon') }}</label>
+                    <select name="social_icons[${newIndex}][icon]" class="form-control">
+                        <option value="fab fa-twitter">{{ __('Twitter') }}</option>
+                        <option value="fab fa-facebook-f">{{ __('Facebook') }}</option>
+                        <option value="fab fa-instagram">{{ __('Instagram') }}</option>
+                        <option value="fab fa-youtube">{{ __('YouTube') }}</option>
+                        <option value="fab fa-discord">{{ __('Discord') }}</option>
+                        <option value="fab fa-linkedin-in">{{ __('LinkedIn') }}</option>
+                        <option value="fab fa-twitch">{{ __('Twitch') }}</option>
+                        <option value="fab fa-tiktok">{{ __('TikTok') }}</option>
+                        <option value="fas fa-link">{{ __('Link') }}</option>
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <label>{{ __('URL') }}</label>
+                    <input type="url" name="social_icons[${newIndex}][url]" class="form-control" value="">
+                </div>
+                <div class="col-md-1 d-flex align-items-end">
+                    <button type="button" class="btn btn-danger remove-social">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    $('#social-icons-container').append(newSocial);
+});
+
+// Remove social icon
+$(document).on('click', '.remove-social', function() {
+    if (!$(this).prop('disabled')) {
+        $(this).closest('.social-row').remove();
+        
+        // Re-index the remaining social icons
+        $('.social-row').each(function(index) {
+            $(this).find('select[name^="social_icons"][name$="[platform]"]').attr('name', `social_icons[${index}][platform]`);
+            $(this).find('select[name^="social_icons"][name$="[icon]"]').attr('name', `social_icons[${index}][icon]`);
+            $(this).find('input[name^="social_icons"][name$="[url]"]').attr('name', `social_icons[${index}][url]`);
+        });
+    }
+});
+</script>
+@endpush

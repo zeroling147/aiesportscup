@@ -7,6 +7,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Models\Tournament;
 use App\Models\Organization;
+use App\Models\Matches;
 use Illuminate\Http\Request;
 use App\Models\TournamentUser;
 use Yajra\DataTables\DataTables;
@@ -252,6 +253,158 @@ class TournamentController extends Controller
         {
             session()->flash('error', 'Tournament not found');
             return redirect()->route('admin.tournaments.index');
+        }
+    }
+
+    public function getBracketData($id)
+    {
+        try {
+            $tournament = Tournament::find($id);
+            
+            if (!$tournament) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Tournament not found'
+                ], 404);
+            }
+
+            // If no bracket format or format is 5 (No Bracket)
+            if ($tournament->bracket_format == 5) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'This tournament has no bracket format configured'
+                ]);
+            }
+
+            $matches = Matches::where('round', 1)
+                ->where('tournament_id', $id)->get();
+
+            $tournamentData = [
+                'teams' => [],
+                'results' => []
+            ];
+
+            // Initialize match results by round
+            $matchResultsByRound = [];
+
+            if ($tournament->bracket_format != 4) {
+                // Get team/user names for first round
+                if ($tournament->format == 1) { // Individual format
+                    foreach ($matches as $match) {
+                        $competitor1Name = ($match->competitor_1 != null && $match->competitor_1 != 0) 
+                            ? User::find($match->competitor_1)->username ?? 'Unknown User' 
+                            : 'TBD';
+                        $competitor2Name = ($match->competitor_2 != null && $match->competitor_2 != 0) 
+                            ? User::find($match->competitor_2)->username ?? 'Unknown User' 
+                            : 'TBD';
+                        $tournamentData['teams'][] = [$competitor1Name, $competitor2Name];
+                    }
+                } elseif ($tournament->format == 2) { // Team format
+                    foreach ($matches as $match) {
+                        $team_1 = Team::where(['game_id' => $tournament->game_id, 'captain' => $match->competitor_1])->first();
+                        $team1Name = !empty($team_1) ? $team_1->name : 'TBD';
+                        
+                        $team_2 = Team::where(['game_id' => $tournament->game_id, 'captain' => $match->competitor_2])->first();
+                        $team2Name = !empty($team_2) ? $team_2->name : 'TBD';
+
+                        $tournamentData['teams'][] = [$team1Name, $team2Name];
+                    }
+                }
+
+                // Handle different bracket formats
+                if ($tournament->bracket_format == 1) { // Single Elimination
+                    $allMatches = Matches::where('tournament_id', $id)->orderBy('round')->get();
+                    foreach ($allMatches as $match) {
+                        $matchResultsByRound[$match->round][] = [
+                            $match->c1_score ?? 0, 
+                            $match->c2_score ?? 0, 
+                            "Match " . $match->id
+                        ];
+                    }
+
+                    foreach ($matchResultsByRound as $round => $matchResults) {
+                        $tournamentData['results'][] = $matchResults;
+                    }
+
+                } elseif ($tournament->bracket_format == 2) { // Double Elimination
+                    $tournamentData['results'] = [[], [], []]; // Winner, Loser, Finals
+
+                    // Winner bracket matches
+                    $winnerMatches = Matches::where(['tournament_id' => $id, 'match_type' => 1])
+                        ->orderBy('round', 'asc')->get();
+                    
+                    $winnerResultsByRound = [];
+                    foreach ($winnerMatches as $winner) {
+                        $winnerResultsByRound[$winner->round][] = [
+                            $winner->c1_score ?? 0, 
+                            $winner->c2_score ?? 0, 
+                            "Match " . $winner->id
+                        ];
+                    }
+
+                    foreach ($winnerResultsByRound as $round => $winnerResults) {
+                        $tournamentData['results'][0][] = $winnerResults;
+                    }
+
+                    // Loser bracket matches
+                    $loserMatches = Matches::where(['tournament_id' => $id, 'match_type' => 2])
+                        ->orderBy('round', 'asc')->get();
+                    
+                    $loserResultsByRound = [];
+                    foreach ($loserMatches as $loser) {
+                        $loserResultsByRound[$loser->round][] = [
+                            $loser->c1_score ?? 0, 
+                            $loser->c2_score ?? 0, 
+                            "Match " . $loser->id
+                        ];
+                    }
+
+                    if (count($loserMatches) > 0) {
+                        foreach ($loserResultsByRound as $round => $loserResults) {
+                            $tournamentData['results'][1][] = $loserResults;
+                        }
+                    }
+
+                    // Final matches
+                    $finalMatches = Matches::where(['tournament_id' => $id, 'match_type' => 3])
+                        ->orderBy('round', 'asc')->get();
+                    
+                    $finalResultsByRound = [];
+                    foreach ($finalMatches as $final) {
+                        $finalResultsByRound[$final->round][] = [
+                            $final->c1_score ?? 0, 
+                            $final->c2_score ?? 0, 
+                            "Match " . $final->id
+                        ];
+                    }
+
+                    foreach ($finalResultsByRound as $round => $finalResults) {
+                        $tournamentData['results'][2][] = $finalResults;
+                    }
+                }
+            } else {
+                // Swiss format - different handling
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Swiss format brackets are not supported in this view'
+                ]);
+            }
+
+            return response()->json([
+                'success' => true,
+                'data' => $tournamentData,
+                'tournament' => [
+                    'name' => $tournament->name,
+                    'bracket_format' => $tournament->bracket_format,
+                    'format' => $tournament->format
+                ]
+            ]);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Error loading bracket data: ' . $e->getMessage()
+            ], 500);
         }
     }
 }

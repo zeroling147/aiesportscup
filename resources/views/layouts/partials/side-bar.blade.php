@@ -210,7 +210,7 @@
             @endcanany
 
             <!-- CONTENT MANAGEMENT SECTION -->
-            @canany(['view-banners', 'view-blogs', 'view-content-pages', 'view-channels','view-livestream'])
+            @canany(['view-banners', 'view-blogs', 'view-content-pages', 'view-channels','view-livestream', 'view-courses'])
                 {{-- <li class="nav-header">
                     <span>CONTENT</span>
                 </li> --}}
@@ -230,6 +230,44 @@
                             <i class="fas fa-newspaper"></i>
                             <span>Blog Posts</span>
                         </a>
+                    </li>
+                @endcan
+
+                @can('view-courses')
+                    <li class="nav-item has-dropdown">
+                        <a class="nav-link dropdown-toggle {{ request()->routeIs('admin.courses*') ? 'active' : '' }}" 
+                           href="#" 
+                           data-bs-toggle="collapse" 
+                           data-bs-target="#courseCollapse" 
+                           aria-expanded="{{ request()->routeIs('admin.courses*') ? 'true' : 'false' }}" 
+                           aria-controls="courseCollapse">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Learning Management</span>
+                        </a>
+                        <div class="collapse {{ request()->routeIs('admin.courses*') ? 'show' : '' }}" id="courseCollapse">
+                            <ul class="nav flex-column subnav">
+                                <li class="nav-item">
+                                    <a class="nav-link {{ request()->routeIs('admin.courses.index') ? 'active' : '' }}" href="{{ route('admin.courses.index') }}">
+                                        <i class="fas fa-list"></i>
+                                        <span>All Courses</span>
+                                    </a>
+                                </li>
+                                @can('add-course')
+                                    <li class="nav-item">
+                                        <a class="nav-link {{ request()->routeIs('admin.courses.create') ? 'active' : '' }}" href="{{ route('admin.courses.create') }}">
+                                            <i class="fas fa-plus"></i>
+                                            <span>Add Course</span>
+                                        </a>
+                                    </li>
+                                @endcan
+                                <li class="nav-item">
+                                    <a class="nav-link {{ request()->routeIs('admin.courses.enrollments') ? 'active' : '' }}" href="{{ route('admin.courses.enrollments') }}">
+                                        <i class="fas fa-users"></i>
+                                        <span>Student Enrollments</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
                     </li>
                 @endcan
 

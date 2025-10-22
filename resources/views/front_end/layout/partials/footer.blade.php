@@ -6,7 +6,7 @@
     $policyPages = Page::getByCategory('policy');
     $helpPages = Page::getByCategory('help');
     
-    $siteName = getvalue('site_name', 'Bractix');
+$siteName = getvalue('site_name', 'AI ESPORTS MASTERCUP');
     $siteDescription = getvalue('site_description', 'The ultimate esports tournament platform for players and teams of all skill levels.');
     $facebook = getvalue('social_facebook', '#');
     $twitter = getvalue('social_twitter', '#');
@@ -83,4 +83,4 @@
             </div>
         </div>
     </div>
-</footer> 
+</footer>

@@ -6,7 +6,7 @@
 @section('content')
     <div class="mb-4">
         <h4 class="mb-3">System Requirements</h4>
-        <p>Your server needs to meet the following requirements to run Bracktix properly:</p>
+<p>Your server needs to meet the following requirements to run AI ESPORTS MASTERCUP properly:</p>
     </div>
     
     <div class="card border-0 shadow-sm mb-4">
@@ -157,12 +157,12 @@
     @if(!$canProceed)
         <div class="alert alert-danger">
             <h5 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i> System Requirements Not Met</h5>
-            <p>Your server does not meet all the requirements needed to install Bracktix. Please fix the issues marked in red and try again.</p>
+<p>Your server does not meet all the requirements needed to install AI ESPORTS MASTERCUP. Please fix the issues marked in red and try again.</p>
         </div>
     @else
         <div class="alert alert-success">
             <h5 class="alert-heading"><i class="fas fa-check-circle me-2"></i> System Requirements Met</h5>
-            <p class="mb-0">Great! Your server meets all the requirements needed to install Bracktix. You can proceed to the next step.</p>
+<p class="mb-0">Great! Your server meets all the requirements needed to install AI ESPORTS MASTERCUP. You can proceed to the next step.</p>
         </div>
     @endif
 @endsection
@@ -181,4 +181,4 @@
             Next <i class="fas fa-arrow-right ms-1"></i>
         </button>
     @endif
-@endsection 
+@endsection

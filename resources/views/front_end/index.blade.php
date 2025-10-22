@@ -35,8 +35,13 @@
                                     @if($banner->title)
                                         <h1 class="hero-title">{{ $banner->title }}</h1>
                                     @endif
-                                    @if($banner->description)
-                                        <p class="hero-description">{{ $banner->description }}</p>
+                                    @if($banner->subtitle)
+                                        <p class="hero-subtitle">{{ $banner->subtitle }}</p>
+                                    @endif
+                                    @if($banner->button_text && $banner->button_url)
+                                        <div class="hero-buttons">
+                                            <a href="{{ $banner->button_url }}" class="btn btn-primary btn-lg">{{ $banner->button_text }}</a>
+                                        </div>
                                     @endif
                                 </div>
                             </div>

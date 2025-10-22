@@ -15,10 +15,10 @@ class ChannelController extends Controller
     {
         $user = Auth::user();
         
-        // 获取用户的组织
+        // Get user's organizations
         $organizations = Organization::where('created_by', $user->id)->get();
         
-        // 获取用户的频道（通过组织关联）
+        // Get user's channels (through organization association)
         $channels = Channel::whereIn('org_id', $organizations->pluck('id'))
                           ->with('organization')
                           ->get();
@@ -45,7 +45,7 @@ class ChannelController extends Controller
 
         $user = Auth::user();
         
-        // 验证组织是否属于当前用户
+        // Verify organization belongs to current user
         $organization = Organization::where('id', $request->org_id)
                                   ->where('created_by', $user->id)
                                   ->first();
@@ -65,7 +65,7 @@ class ChannelController extends Controller
             'status' => 'active'
         ];
 
-        // 处理logo上传
+        // Handle logo upload
         if ($request->hasFile('logo')) {
             $logo = $request->file('logo');
             $logoName = time() . '_logo.' . $logo->getClientOriginalExtension();
@@ -73,7 +73,7 @@ class ChannelController extends Controller
             $channelData['logo'] = 'uploads/channels/' . $logoName;
         }
 
-        // 处理header图片上传
+        // Handle header image upload
         if ($request->hasFile('header')) {
             $headerImage = $request->file('header');
             $headerName = time() . '_header.' . $headerImage->getClientOriginalExtension();
@@ -109,7 +109,7 @@ class ChannelController extends Controller
 
         $user = Auth::user();
         
-        // 获取频道并验证所有权
+        // Get channel and verify ownership
         $channel = Channel::where('id', $id)
                          ->where('user_id', $user->id)
                          ->first();
@@ -121,7 +121,7 @@ class ChannelController extends Controller
             ], 200);
         }
 
-        // 验证组织是否属于当前用户
+        // Verify organization belongs to current user
         $organization = Organization::where('id', $request->org_id)
                                   ->where('created_by', $user->id)
                                   ->first();
@@ -139,9 +139,9 @@ class ChannelController extends Controller
             'description' => $request->description
         ];
 
-        // 处理logo上传
+        // Handle logo upload
         if ($request->hasFile('logo')) {
-            // 删除旧logo
+            // Delete old logo
             if ($channel->logo && file_exists(public_path($channel->logo))) {
                 unlink(public_path($channel->logo));
             }
@@ -152,9 +152,9 @@ class ChannelController extends Controller
             $updateData['logo'] = 'uploads/channels/' . $logoName;
         }
 
-        // 处理header图片上传
+        // Handle header image upload
         if ($request->hasFile('header')) {
-            // 删除旧header图片
+            // Delete old header image
             if ($channel->header && file_exists(public_path($channel->header))) {
                 unlink(public_path($channel->header));
             }
@@ -189,7 +189,7 @@ class ChannelController extends Controller
             ], 200);
         }
 
-        // 删除相关文件
+        // Delete related files
         if ($channel->logo && file_exists(public_path($channel->logo))) {
             unlink(public_path($channel->logo));
         }

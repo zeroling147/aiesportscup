@@ -6,9 +6,24 @@
 
 @section('extracsslibrary')
     <link rel="stylesheet" href="{{ asset('assets/js/bootstrap.bundle.min.js') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/jquery.bracket.min.css') }}">
     <style>
         #myTable_filter {
             float: right;
+        }
+        .bracket-container {
+            position: relative;
+        }
+        .bracket-controls {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .bracket-controls button {
+            margin: 0 5px;
+        }
+        #adminTournamentBracket {
+            transform-origin: center top;
+            transition: transform 0.3s ease;
         }
     </style>
 @endsection
@@ -27,6 +42,9 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" id="participants-tab" data-bs-toggle="tab" href="#participants" role="tab" aria-controls="participants" aria-selected="false">Participants</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="bracket-tab" data-bs-toggle="tab" href="#bracket" role="tab" aria-controls="bracket" aria-selected="false">Bracket</a>
                     </li>
                 @endcan
             </ul>
@@ -123,6 +141,35 @@
                         </table>
                     @endif
                 </div>
+
+                <!-- Bracket Tab -->
+                <div class="tab-pane fade" id="bracket" role="tabpanel" aria-labelledby="bracket-tab">
+                    <div class="row">
+                        <div class="col-12">
+                            <h4>Tournament Bracket</h4>
+                            @if($tournament->bracket_format == 5)
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle"></i> This tournament has no bracket format configured.
+                                </div>
+                            @else
+                                <div class="bracket-container">
+                                    <div class="bracket-controls mb-3">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" id="zoomIn">
+                                            <i class="fas fa-search-plus"></i> Zoom In
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-primary" id="zoomOut">
+                                            <i class="fas fa-search-minus"></i> Zoom Out
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" id="resetZoom">
+                                            <i class="fas fa-expand-arrows-alt"></i> Reset
+                                        </button>
+                                    </div>
+                                    <div id="adminTournamentBracket" class="demo" style="overflow: auto; max-height: 600px; border: 1px solid #ddd; padding: 20px; background: #f8f9fa;"></div>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -131,6 +178,7 @@
 
 @section('extraJs')
 <script type="text/javascript" src="{{ asset('assets/js/jquery.dataTables.min.js') }}"></script>
+<script src="{{ asset('assets/js/jquery.bracket.min.js') }}"></script>
 <script>
     $(document).ready(function () {
         $('#myTable').DataTable({
@@ -147,6 +195,70 @@
                 {data: 'action', name: 'action'}
             ]
         });
+
+        // Bracket functionality
+        let currentZoom = 1;
+        const zoomStep = 0.2;
+        const minZoom = 0.5;
+        const maxZoom = 2;
+
+        // Initialize bracket when bracket tab is shown
+        $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+            if ($(e.target).attr('href') === '#bracket') {
+                initializeBracket();
+            }
+        });
+
+        function initializeBracket() {
+            if ($('#adminTournamentBracket').length && {{ $tournament->bracket_format ?? 5 }} !== 5) {
+                // Load bracket data via AJAX
+                $.ajax({
+                    url: '{{ route("admin.tournaments.bracket", $tournament->id ?? 0) }}',
+                    method: 'GET',
+                    success: function(response) {
+                        if (response.success && response.data) {
+                            $('#adminTournamentBracket').bracket({
+                                init: response.data,
+                                skipConsolationRound: {{ $tournament->bracket_format == 1 ? 'true' : 'false' }},
+                                teamWidth: 200,
+                                scoreWidth: 50,
+                                matchMargin: 20,
+                                roundMargin: 40
+                            });
+                        } else {
+                            $('#adminTournamentBracket').html('<div class="alert alert-warning">No bracket data available yet.</div>');
+                        }
+                    },
+                    error: function() {
+                        $('#adminTournamentBracket').html('<div class="alert alert-danger">Error loading bracket data.</div>');
+                    }
+                });
+            }
+        }
+
+        // Zoom controls
+        $('#zoomIn').click(function() {
+            if (currentZoom < maxZoom) {
+                currentZoom += zoomStep;
+                updateZoom();
+            }
+        });
+
+        $('#zoomOut').click(function() {
+            if (currentZoom > minZoom) {
+                currentZoom -= zoomStep;
+                updateZoom();
+            }
+        });
+
+        $('#resetZoom').click(function() {
+            currentZoom = 1;
+            updateZoom();
+        });
+
+        function updateZoom() {
+            $('#adminTournamentBracket').css('transform', `scale(${currentZoom})`);
+        }
     });
 </script>
 @endsection

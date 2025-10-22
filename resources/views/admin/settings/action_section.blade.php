@@ -49,7 +49,7 @@ sdsdsd
                                     <div class="col-sm-6 col-md-9">
                                         <div class="custom-file">
                                             <input type="file" name="app_mockup" class="custom-file-input" id="app_mockup">
-                                            <label class="custom-file-label" for="app_mockup">{{ __('Choose file') }}</label>
+                                            <label class="custom-file-label" for="app_mockup">Choose File</label>
                                         </div>
                                         <small class="form-text text-muted">{{ __('Recommended size: 300x600px') }}</small>
                                         
@@ -77,7 +77,7 @@ sdsdsd
                                     <div class="col-sm-6 col-md-9">
                                         <div class="custom-file">
                                             <input type="file" name="app_store_image" class="custom-file-input" id="app_store_image">
-                                            <label class="custom-file-label" for="app_store_image">{{ __('Choose file') }}</label>
+                                            <label class="custom-file-label" for="app_store_image">Choose File</label>
                                         </div>
                                         <small class="form-text text-muted">{{ __('Recommended format: SVG or PNG with transparent background') }}</small>
                                         
@@ -101,7 +101,7 @@ sdsdsd
                                     <div class="col-sm-6 col-md-9">
                                         <div class="custom-file">
                                             <input type="file" name="play_store_image" class="custom-file-input" id="play_store_image">
-                                            <label class="custom-file-label" for="play_store_image">{{ __('Choose file') }}</label>
+                                            <label class="custom-file-label" for="play_store_image">Choose File</label>
                                         </div>
                                         <small class="form-text text-muted">{{ __('Recommended format: SVG or PNG with transparent background') }}</small>
                                         
@@ -180,10 +180,21 @@ sdsdsd
 @push('scripts')
 <script>
     $(document).ready(function() {
-        // Handle file input display
+        // Handle file input display - Force English text
         $('.custom-file-input').on('change', function() {
             let fileName = $(this).val().split('\\').pop();
-            $(this).next('.custom-file-label').addClass("selected").html(fileName);
+            if (fileName) {
+                $(this).next('.custom-file-label').addClass("selected").html(fileName);
+            } else {
+                $(this).next('.custom-file-label').removeClass("selected").html('Choose File');
+            }
+        });
+        
+        // Force all file labels to show English text on page load
+        $('.custom-file-label').each(function() {
+            if (!$(this).hasClass('selected')) {
+                $(this).html('Choose File');
+            }
         });
         
         // Add new feature
@@ -247,4 +258,4 @@ sdsdsd
         });
     });
 </script>
-@endpush 
+@endpush

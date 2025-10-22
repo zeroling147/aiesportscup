@@ -17,11 +17,11 @@ class PageSeeder extends Seeder
             [
                 'title' => 'About Us',
                 'slug' => 'about-us',
-                'content' => '<h2>Welcome to Bractix - Your Ultimate Esports Tournament Platform</h2>
-                <p>At Bractix, we are passionate about gaming and esports. Our mission is to provide the most comprehensive tournament management platform for gamers, teams, and organizers around the world.</p>
+                'content' => '<h2>Welcome to AI ESPORTS MASTERCUP - Your Ultimate Esports Tournament Platform</h2>
+                <p>At AI ESPORTS MASTERCUP, we are passionate about gaming and esports. Our mission is to provide the most comprehensive tournament management platform for gamers, teams, and organizers around the world.</p>
                 
                 <h3>Our Story</h3>
-                <p>Founded in 2023 by a team of gaming enthusiasts and esports professionals, Bractix was born out of the need for a better tournament management solution. We saw firsthand the challenges that tournament organizers face and decided to create a platform that would streamline the process and improve the experience for everyone involved.</p>
+                <p>Founded in 2023 by a team of gaming enthusiasts and esports professionals, AI ESPORTS MASTERCUP was born out of the need for a better tournament management solution. We saw firsthand the challenges that tournament organizers face and decided to create a platform that would streamline the process and improve the experience for everyone involved.</p>
                 
                 <h3>Our Mission</h3>
                 <p>We are dedicated to growing the esports ecosystem by providing accessible, reliable, and innovative tournament management tools. We believe that everyone should have the opportunity to compete, regardless of their experience level or location.</p>
@@ -32,8 +32,8 @@ class PageSeeder extends Seeder
                 'template' => 'default',
                 'order' => 1,
                 'parent_id' => null,
-                'meta_title' => 'About Us - Bractix Esports Tournament Platform',
-                'meta_description' => 'Learn about Bractix, the ultimate esports tournament platform for gamers, teams, and organizers. Discover our mission, story, and the team behind our innovative platform.',
+                'meta_title' => 'About Us - AI ESPORTS MASTERCUP Esports Tournament Platform',
+                'meta_description' => 'Learn about AI ESPORTS MASTERCUP, the ultimate esports tournament platform for gamers, teams, and organizers. Discover our mission, story, and the team behind our innovative platform.',
                 'meta_keywords' => 'esports, tournament platform, gaming, tournament management, online tournaments',
                 'status' => 1,
             ],
@@ -43,7 +43,7 @@ class PageSeeder extends Seeder
                 'content' => '<h2>Privacy Policy</h2>
                 <p>Last updated: January 1, 2024</p>
                 
-                <p>This Privacy Policy describes how Bractix ("we," "us," or "our") collects, uses, and discloses your information when you use our platform.</p>
+                <p>This Privacy Policy describes how AI ESPORTS MASTERCUP ("we," "us," or "our") collects, uses, and discloses your information when you use our platform.</p>
                 
                 <h3>Information We Collect</h3>
                 <p>We collect information that you provide directly to us, such as when you create an account, participate in tournaments, or contact us for support. This may include your name, email address, username, password, and payment information.</p>
@@ -64,8 +64,8 @@ class PageSeeder extends Seeder
                 'template' => 'default',
                 'order' => 1,
                 'parent_id' => null,
-                'meta_title' => 'Privacy Policy - Bractix',
-                'meta_description' => 'Read our Privacy Policy to understand how Bractix collects, uses, and protects your personal information when you use our esports tournament platform.',
+                'meta_title' => 'Privacy Policy - AI ESPORTS MASTERCUP',
+                'meta_description' => 'Read our Privacy Policy to understand how AI ESPORTS MASTERCUP collects, uses, and protects your personal information when you use our esports tournament platform.',
                 'meta_keywords' => 'privacy policy, data protection, user information, esports platform privacy',
                 'status' => 1,
             ],
@@ -76,7 +76,7 @@ class PageSeeder extends Seeder
                 <p>Last updated: January 1, 2024</p>
                 
                 <h3>1. Acceptance of Terms</h3>
-                <p>By accessing or using Bractix, you agree to be bound by these Terms and Conditions. If you do not agree to all of these terms, you may not use our services.</p>
+                <p>By accessing or using AI ESPORTS MASTERCUP, you agree to be bound by these Terms and Conditions. If you do not agree to all of these terms, you may not use our services.</p>
                 
                 <h3>2. Changes to Terms</h3>
                 <p>We may revise these Terms at any time by updating this page. You are expected to check this page from time to time to take notice of any changes we made.</p>
@@ -97,8 +97,8 @@ class PageSeeder extends Seeder
                 'template' => 'default',
                 'order' => 2,
                 'parent_id' => null,
-                'meta_title' => 'Terms and Conditions - Bractix',
-                'meta_description' => 'Read the Terms and Conditions that govern your use of the Bractix esports tournament platform. Understand your rights and responsibilities as a user.',
+                'meta_title' => 'Terms and Conditions - AI ESPORTS MASTERCUP',
+                'meta_description' => 'Read the Terms and Conditions that govern your use of the AI ESPORTS MASTERCUP esports tournament platform. Understand your rights and responsibilities as a user.',
                 'meta_keywords' => 'terms and conditions, user agreement, legal terms, platform rules',
                 'status' => 1,
             ],
@@ -109,12 +109,12 @@ class PageSeeder extends Seeder
                 <p>Last updated: January 1, 2024</p>
                 
                 <h3>Your Rights to Data Deletion</h3>
-                <p>At Bractix, we respect your privacy and your rights to control your personal data. Under various privacy laws around the world, you have the right to request the deletion of your personal information from our systems.</p>
+                <p>At AI ESPORTS MASTERCUP, we respect your privacy and your rights to control your personal data. Under various privacy laws around the world, you have the right to request the deletion of your personal information from our systems.</p>
                 
                 <h3>How to Request Data Deletion</h3>
                 <p>You can request the deletion of your data by:</p>
                 <ol>
-                    <li>Sending an email to privacy@bractix.com with the subject "Data Deletion Request"</li>
+                    <li>Sending an email to vn@aiesportsmastercup.com with the subject "Data Deletion Request"</li>
                     <li>Submitting a request through our contact form with "Data Deletion" in the subject line</li>
                     <li>Accessing the "Delete My Account" option in your account settings</li>
                 </ol>
@@ -134,8 +134,8 @@ class PageSeeder extends Seeder
                 'template' => 'default',
                 'order' => 3,
                 'parent_id' => null,
-                'meta_title' => 'Data Deletion Policy - Bractix',
-                'meta_description' => 'Learn about your data deletion rights on the Bractix platform. Find out how to request deletion of your personal information and what data will be removed.',
+                'meta_title' => 'Data Deletion Policy - AI ESPORTS MASTERCUP',
+                'meta_description' => 'Learn about your data deletion rights on the AI ESPORTS MASTERCUP platform. Find out how to request deletion of your personal information and what data will be removed.',
                 'meta_keywords' => 'data deletion, privacy rights, personal information removal, GDPR compliance',
                 'status' => 1,
             ],
@@ -143,15 +143,15 @@ class PageSeeder extends Seeder
                 'title' => 'FAQ',
                 'slug' => 'faq',
                 'content' => '<h2>Frequently Asked Questions</h2>
-                <p>Find answers to the most common questions about using Bractix.</p>
+                <p>Find answers to the most common questions about using AI ESPORTS MASTERCUP.</p>
                 
                 <h3>General Questions</h3>
                 
-                <h4>What is Bractix?</h4>
-                <p>Bractix is an advanced esports tournament platform that enables gamers, teams, and organizations to create, manage, and participate in online gaming tournaments across multiple games and formats.</p>
+                <h4>What is AI ESPORTS MASTERCUP?</h4>
+                <p>AI ESPORTS MASTERCUP is an advanced esports tournament platform that enables gamers, teams, and organizations to create, manage, and participate in online gaming tournaments across multiple games and formats.</p>
                 
-                <h4>Is Bractix free to use?</h4>
-                <p>Bractix offers both free and premium features. You can join and participate in many tournaments for free, while tournament organizers may choose to use our premium features for enhanced tournament management.</p>
+                <h4>Is AI ESPORTS MASTERCUP free to use?</h4>
+                <p>AI ESPORTS MASTERCUP offers both free and premium features. You can join and participate in many tournaments for free, while tournament organizers may choose to use our premium features for enhanced tournament management.</p>
                 
                 <h3>Tournament Participation</h3>
                 
@@ -164,8 +164,8 @@ class PageSeeder extends Seeder
                 'template' => 'sidebar',
                 'order' => 1,
                 'parent_id' => null,
-                'meta_title' => 'Frequently Asked Questions - Bractix',
-                'meta_description' => 'Find answers to common questions about tournament participation, account management, and more on the Bractix esports platform.',
+                'meta_title' => 'Frequently Asked Questions - AI ESPORTS MASTERCUP',
+                'meta_description' => 'Find answers to common questions about tournament participation, account management, and more on the AI ESPORTS MASTERCUP esports platform.',
                 'meta_keywords' => 'FAQ, help, support, tournament questions, account help, esports FAQ',
                 'status' => 1,
             ],
@@ -176,7 +176,7 @@ class PageSeeder extends Seeder
                 <p>We\'d love to hear from you! Whether you have a question about our platform, need technical support, or want to explore partnership opportunities, our team is here to help.</p>
                 
                 <h3>Contact Information</h3>
-                <p><strong>Email:</strong> support@bractix.com</p>
+                <p><strong>Email:</strong> vn@aiesportsmastercup.com</p>
                 <p><strong>Support Hours:</strong> Monday-Friday, 9 AM - 6 PM EST</p>
                 
                 <h3>Send Us a Message</h3>
@@ -205,8 +205,8 @@ class PageSeeder extends Seeder
                 'template' => 'full-width',
                 'order' => 2,
                 'parent_id' => null,
-                'meta_title' => 'Contact Us - Bractix',
-                'meta_description' => 'Contact the Bractix team for support, feedback, or partnership inquiries. We\'re here to help with all your esports tournament platform needs.',
+                'meta_title' => 'Contact Us - AI ESPORTS MASTERCUP',
+                'meta_description' => 'Contact the AI ESPORTS MASTERCUP team for support, feedback, or partnership inquiries. We\'re here to help with all your esports tournament platform needs.',
                 'meta_keywords' => 'contact, support, help, feedback, partnership, esports platform',
                 'status' => 1,
             ],

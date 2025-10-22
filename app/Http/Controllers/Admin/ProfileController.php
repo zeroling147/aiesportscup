@@ -44,7 +44,7 @@ class ProfileController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => '照片上传成功！',
+                'message' => 'Photo uploaded successfully!',
                 'image_url' => getMedia($imagePath),
                 'user' => $user->fresh()
             ]);
@@ -52,12 +52,12 @@ class ProfileController extends Controller
         } catch (\Illuminate\Validation\ValidationException $e) {
             return response()->json([
                 'success' => false,
-                'message' => '文件验证失败：' . implode(', ', $e->validator->errors()->all())
+                'message' => 'File validation failed: ' . implode(', ', $e->validator->errors()->all())
             ], 422);
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
-                'message' => '上传失败：' . $e->getMessage()
+                'message' => 'Upload failed: ' . $e->getMessage()
             ], 500);
         }
     }

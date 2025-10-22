@@ -24,11 +24,23 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            'first_name' => fake()->firstName(),
+            'last_name' => fake()->lastName(),
+            'username' => fake()->unique()->userName(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'gender' => fake()->randomElement(['male', 'female']),
+            'is_dummy' => 0,
+            'level' => 1,
+            'user_type' => 1,
+            'notify_join_tournament' => 0,
+            'notify_follow_channel' => 0,
+            'notify_follow_user' => 0,
+            'notify_follow_organization' => 0,
+            'lang' => 'en',
+            'is_profile_complete' => 0,
         ];
     }
 

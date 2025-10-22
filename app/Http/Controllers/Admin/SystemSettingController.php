@@ -27,11 +27,13 @@ class SystemSettingController extends Controller
             'service_account_credentials' => 'mimes:json,txt|max:100',
         ]);
 
+        $firebasePath = env('FIREBASE_CREDENTIALS', 'config/firebase_credentials.json');
         if ($request->hasFile('service_account_credentials')) {
             $file = $request->file('service_account_credentials');
             $name = 'service-account-credentials.json';
             $path = 'uploads/';
             $file->move($path, $name);
+            $firebasePath = $path . $name;
         }
 
         $APP_NAME = Str::slug($request->APP_NAME);
@@ -40,6 +42,7 @@ APP_ENV=local
 APP_KEY=" . env('APP_KEY') . "
 APP_DEBUG=" . $request->APP_DEBUG . "
 APP_URL=" . url('/') . "
+FIREBASE_CREDENTIALS=" . $firebasePath . "
 SITE_KEY=" . env('SITE_KEY') . "
 AUTHORIZED_KEY=" . env('AUTHORIZED_KEY') . "
 

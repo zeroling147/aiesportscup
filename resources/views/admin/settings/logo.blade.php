@@ -24,7 +24,7 @@
                                             <p class="text-muted">{{ __('Recommended size: 200x60px, Max: 1MB, Format: PNG or SVG with transparency') }}</p>
                                             <div class="custom-file mt-2">
                                                 <input type="file" name="site_logo" class="custom-file-input" id="site_logo">
-                                                <label class="custom-file-label" for="site_logo">{{ __('Choose file') }}</label>
+                                                <label class="custom-file-label" for="site_logo">Choose File</label>
                                             </div>
                                         </div>
                                         <div class="current-logo mt-3">
@@ -40,7 +40,7 @@
                                             <p class="text-muted">{{ __('Recommended size: 32x32px or 16x16px, Format: ICO, PNG') }}</p>
                                             <div class="custom-file mt-2">
                                                 <input type="file" name="favicon" class="custom-file-input" id="favicon" accept="image/*">
-                                                <label class="custom-file-label" for="favicon">{{ __('Choose file') }}</label>
+                                                <label class="custom-file-label" for="favicon">Choose File</label>
                                             </div>
                                         </div>
                                         <div class="current-favicon mt-3">
@@ -59,7 +59,7 @@
                                             <p class="text-muted">{{ __('Logo displayed in the admin dashboard') }}</p>
                                             <div class="custom-file mt-2">
                                                 <input type="file" name="admin_logo" class="custom-file-input" id="admin_logo">
-                                                <label class="custom-file-label" for="admin_logo">{{ __('Choose file') }}</label>
+                                                <label class="custom-file-label" for="admin_logo">Choose File</label>
                                             </div>
                                         </div>
                                         <div class="current-logo mt-3">
@@ -75,7 +75,7 @@
                                             <p class="text-muted">{{ __('Compact logo for mobile devices') }}</p>
                                             <div class="custom-file mt-2">
                                                 <input type="file" name="mobile_logo" class="custom-file-input" id="mobile_logo">
-                                                <label class="custom-file-label" for="mobile_logo">{{ __('Choose file') }}</label>
+                                                <label class="custom-file-label" for="mobile_logo">Choose File</label>
                                             </div>
                                         </div>
                                         <div class="current-logo mt-3">
@@ -103,12 +103,48 @@
     </div>
 
     @push('scripts')
+    <style>
+        /* 隐藏浏览器默认的文件选择按钮 */
+        .custom-file-input {
+            opacity: 0;
+            position: absolute;
+            z-index: -1;
+        }
+        
+        /* 确保只显示自定义的Choose File标签 */
+        .custom-file-label {
+            position: relative;
+            display: inline-block;
+            padding: 0.375rem 0.75rem;
+            margin-bottom: 0;
+            font-weight: 400;
+            line-height: 1.5;
+            color: #495057;
+            background-color: #fff;
+            border: 1px solid #ced4da;
+            border-radius: 0.25rem;
+            cursor: pointer;
+        }
+        
+        .custom-file-label:hover {
+            background-color: #f8f9fa;
+        }
+        
+        /* 隐藏任何可能的中文文本 */
+        .custom-file-label::before {
+            display: none !important;
+        }
+    </style>
     <script>
         $(document).ready(function() {
-            // Show filename in custom file input
+            // Show filename in custom file input - Force English text
             $('.custom-file-input').on('change', function() {
                 let fileName = $(this).val().split('\\').pop();
-                $(this).next('.custom-file-label').addClass("selected").html(fileName);
+                if (fileName) {
+                    $(this).next('.custom-file-label').addClass("selected").html(fileName);
+                } else {
+                    $(this).next('.custom-file-label').removeClass("selected").html('Choose File');
+                }
                 
                 // Preview image
                 if (this.files && this.files[0]) {
@@ -120,6 +156,13 @@
                     }
                     
                     reader.readAsDataURL(this.files[0]);
+                }
+            });
+
+            // Force all file labels to show English text on page load
+            $('.custom-file-label').each(function() {
+                if (!$(this).hasClass('selected')) {
+                    $(this).html('Choose File');
                 }
             });
 
@@ -146,4 +189,4 @@
         });
     </script>
     @endpush
-@endsection 
+@endsection

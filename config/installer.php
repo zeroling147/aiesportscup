@@ -142,12 +142,8 @@ return [
     |
     */
 
-    'checkPurchaseCode' => true,
+    'checkPurchaseCode' => false,
     'demoPurchaseCodeAllow' => true,
     'demoPurchaseCode' => '',
-    'updaterEnabled' => 'true',
-    'headerkeys' => 'Bearer sLAEuLH83WuGmg8iJGDSxQiavZ2TF1ba',
-
-    'api_url' => 'https://api.envato.com',
-    'download_path' => '/../../../../..'
+    'updaterEnabled' => 'true'
 ];

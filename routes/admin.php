@@ -54,6 +54,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => ['web', 'au
         Route::get('delete/{id}', [ADMIN\TournamentController::class, 'delete'])->name('delete')->middleware('permission:delete-tournament');
         Route::get('details/{id}', [ADMIN\TournamentController::class, 'show'])->name('show')->middleware('permission:view-tournament');
         Route::get('featured/{id}', [ADMIN\TournamentController::class, 'featured'])->name('featured');
+        Route::get('bracket/{id}', [ADMIN\TournamentController::class, 'getBracketData'])->name('bracket')->middleware('permission:view-tournament');
     });
     Route::prefix('organizations')->name('organizations.')->middleware('permission:view-organization')->group(function () {
         Route::get('', [ADMIN\OrganizationController::class, 'index'])->name('index');
@@ -206,6 +207,31 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => ['web', 'au
         Route::get('edit/{id}', [ADMIN\BlogController::class, 'edit'])->name('edit')->middleware('permission:edit-blog');
         Route::post('update/{id}', [ADMIN\BlogController::class, 'update'])->name('update')->middleware('permission:edit-blog');
         Route::get('delete/{id}', [ADMIN\BlogController::class, 'delete'])->name('delete')->middleware('permission:delete-blog');
+    });
+    
+    // Course management routes
+    Route::prefix('courses')->name('courses.')->middleware('permission:view-courses')->group(function () {
+        Route::get('', [ADMIN\CourseController::class, 'index'])->name('index');
+        Route::get('list', [ADMIN\CourseController::class, 'list'])->name('list');
+        Route::get('create', [ADMIN\CourseController::class, 'create'])->name('create')->middleware('permission:add-course');
+        Route::post('store', [ADMIN\CourseController::class, 'store'])->name('store')->middleware('permission:add-course');
+        Route::get('edit/{id}', [ADMIN\CourseController::class, 'edit'])->name('edit')->middleware('permission:edit-courses');
+        Route::post('update/{id}', [ADMIN\CourseController::class, 'update'])->name('update')->middleware('permission:edit-courses');
+        Route::get('delete/{id}', [ADMIN\CourseController::class, 'delete'])->name('delete')->middleware('permission:delete-courses');
+        
+        // Course enrollment management routes
+        Route::get('enrollments', [ADMIN\CourseController::class, 'enrollments'])->name('enrollments');
+        Route::get('enrollments/list', [ADMIN\CourseController::class, 'enrollmentsList'])->name('enrollments.list');
+        Route::get('enrollments/{id}/details', [ADMIN\CourseController::class, 'enrollmentDetails'])->name('enrollments.details');
+        Route::post('enrollments/{id}/status', [ADMIN\CourseController::class, 'updateEnrollmentStatus'])->name('enrollments.status')->middleware('permission:edit-courses');
+        Route::get('{courseId}/students', [ADMIN\CourseController::class, 'courseStudents'])->name('students');
+        
+        // Course students management routes
+        Route::get('{courseId}/students/manage', [ADMIN\CourseController::class, 'manageStudents'])->name('students.manage')->middleware('permission:view-courses');
+        Route::get('{courseId}/available-users', [ADMIN\CourseController::class, 'getAvailableUsers'])->name('students.available-users')->middleware('permission:view-courses');
+        Route::post('{courseId}/students/add', [ADMIN\CourseController::class, 'addStudent'])->name('students.add')->middleware('permission:edit-courses');
+        Route::put('enrollments/{enrollmentId}/update', [ADMIN\CourseController::class, 'updateStudent'])->name('students.update')->middleware('permission:edit-courses');
+        Route::delete('enrollments/{enrollmentId}/remove', [ADMIN\CourseController::class, 'removeStudent'])->name('students.remove')->middleware('permission:delete-courses');
     });
     Route::prefix('roles')->name('roles.')->group(function () {
         Route::get('',[RoleController::class,'index'])->name('index');

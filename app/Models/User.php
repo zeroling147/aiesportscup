@@ -22,6 +22,20 @@ class User extends Authenticatable
      */
     protected $guarded = [];
 
+    /**
+     * The attributes that should be fillable for Google OAuth.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'google_id',
+        'avatar',
+        'email_verified_at',
+    ];
+
 
     /**
      * The attributes that should be hidden for serialization.

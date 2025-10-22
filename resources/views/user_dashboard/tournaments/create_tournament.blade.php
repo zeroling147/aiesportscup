@@ -300,7 +300,7 @@
             color: var(--text-primary) !important;
         }
 
-        /* 专门针对联系方式输入框的样式 */
+        /* Specific styles for contact options input fields */
         input[name*="contact_options"] {
             background-color: #ffffff !important;
             color: #1e293b !important;
@@ -320,7 +320,7 @@
              opacity: 0.8 !important;
          }
 
-         /* 专门针对tournament name、start date、end date输入框的样式 */
+         /* Specific styles for tournament name, start date, end date input fields */
          input[name="name"], 
          input[name="dateIni"], 
          input[name="dateFin"] {
@@ -348,7 +348,7 @@
              opacity: 0.8 !important;
          }
 
-         /* 专门针对Start Time和Banner Image输入框的样式 */
+         /* Specific styles for Start Time and Banner Image input fields */
          input[name="start_time"], 
          input[name="banner"] {
              background-color: #ffffff !important;
@@ -373,7 +373,7 @@
              opacity: 0.8 !important;
          }
 
-         /* 专门针对Advanced Settings中的输入框样式 */
+         /* Specific styles for Advanced Settings input fields */
          input[name="registration_participant_limit"], 
          input[name="first_prize"], 
          input[name="second_prize"] {
@@ -408,7 +408,7 @@
              opacity: 0.8 !important;
          }
 
-         /* 确保奖金字段容器在显示时完全可用 */
+         /* Ensure prize fields container is fully usable when displayed */
          #prizeFields {
              pointer-events: auto !important;
          }
@@ -419,7 +419,7 @@
              user-select: text !important;
          }
 
-        /* 修复select选择器的透明文本问题 */
+        /* Fix transparent text issue for select elements */
         select.form-control,
         select.form-control option,
         .form-select,
@@ -438,7 +438,7 @@
             -webkit-text-fill-color: var(--text-primary) !important;
         }
 
-        /* 专门修复Select2组件的透明文本问题 */
+        /* Specifically fix Select2 component transparent text issue */
         .select2-container .select2-selection--single {
             background-color: var(--surface) !important;
             border: 2px solid var(--border) !important;
@@ -643,7 +643,7 @@
             font-family: inherit !important;
         }
         
-        /* 强制覆盖所有可能的文字颜色 - 强制覆盖所有透明文本样式 */
+        /* Force override all possible text colors - Force override all transparent text styles */
         .datepicker-dropdown *,
         .datepicker-dropdown .datepicker-days *,
         .datepicker-dropdown .datepicker-months *,
@@ -679,7 +679,7 @@
             background-color: transparent !important;
         }
         
-        /* 日期选择器头部样式 */
+        /* Date picker header styles */
         .datepicker-dropdown .datepicker-header {
             background-color: #f8f9fa !important;
             color: #333333 !important;
@@ -690,7 +690,7 @@
             color: #333333 !important;
         }
         
-        /* 月份和年份导航按钮 */
+        /* Month and year navigation buttons */
         .datepicker-dropdown .prev-btn,
         .datepicker-dropdown .next-btn {
             color: #333333 !important;
@@ -705,7 +705,7 @@
             color: #000000 !important;
         }
         
-        /* 月份和年份标题 */
+        /* Month and year title */
         .datepicker-dropdown .view-switch {
             color: #333333 !important;
             background-color: transparent !important;
@@ -718,14 +718,14 @@
             color: #000000 !important;
         }
         
-        /* 星期标题 */
+        /* Week day headers */
         .datepicker-dropdown .datepicker-days th {
             color: #666666 !important;
             font-weight: 600 !important;
             background-color: #f8f9fa !important;
         }
         
-        /* 日期单元格 */
+        /* Date cells */
         .datepicker-dropdown .datepicker-days td {
             color: #333333 !important;
             cursor: pointer !important;
@@ -736,7 +736,7 @@
             color: #000000 !important;
         }
         
-        /* 今天的日期 */
+        /* Today's date */
         .datepicker-dropdown .datepicker-days td.today {
             background-color: #007bff !important;
             color: #ffffff !important;
@@ -747,7 +747,7 @@
             color: #ffffff !important;
         }
         
-        /* 选中的日期 */
+        /* Selected date */
         .datepicker-dropdown .datepicker-days td.selected {
             background-color: #28a745 !important;
             color: #ffffff !important;
@@ -758,7 +758,7 @@
             color: #ffffff !important;
         }
         
-        /* 其他月份的日期 */
+        /* Other month dates */
         .datepicker-dropdown .datepicker-days td.old,
         .datepicker-dropdown .datepicker-days td.new {
             color: #999999 !important;
@@ -770,7 +770,7 @@
             color: #666666 !important;
         }
         
-        /* 禁用的日期 */
+        /* Disabled dates */
         .datepicker-dropdown .datepicker-days td.disabled {
             color: #cccccc !important;
             cursor: not-allowed !important;
@@ -900,7 +900,13 @@
                     <div class="col-md-6">
                         <div class="form-group">
                             <label class="form-label">Banner Image</label>
-                            <input type="file" class="form-control" name="banner" required id="banner">
+                            <div class="custom-file-upload">
+                                <input type="file" class="form-control d-none" name="banner" required id="banner" accept="image/*">
+                                <button type="button" class="btn btn-outline-primary w-100" id="bannerUploadBtn">
+                                    <i class="fas fa-upload me-2"></i>Choose File
+                                </button>
+                                <small class="text-muted mt-1 d-block" id="bannerFileName">No file selected</small>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1291,6 +1297,24 @@ $(document).ready(function() {
         $(`.selection-card[data-${type}-id]`).removeClass('selected');
         $(this).addClass('selected');
         $(`input[name="${type}_id"][value="${id}"]`).prop('checked', true);
+    });
+
+    // Custom File Upload Handler
+    $('#bannerUploadBtn').on('click', function() {
+        $('#banner').click();
+    });
+
+    $('#banner').on('change', function() {
+        const file = this.files[0];
+        if (file) {
+            $('#bannerFileName').text(file.name);
+            $('#bannerUploadBtn').html('<i class="fas fa-check me-2"></i>File Selected');
+            $('#bannerUploadBtn').removeClass('btn-outline-primary').addClass('btn-success');
+        } else {
+            $('#bannerFileName').text('No file selected');
+            $('#bannerUploadBtn').html('<i class="fas fa-upload me-2"></i>Choose File');
+            $('#bannerUploadBtn').removeClass('btn-success').addClass('btn-outline-primary');
+        }
     });
     $('.org-radio, .game-radio').on('change', function() {
         const val = $(this).val();

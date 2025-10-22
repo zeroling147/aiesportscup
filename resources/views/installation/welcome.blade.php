@@ -1,6 +1,6 @@
 @extends('installation.layout')
 
-@section('title', 'Welcome to Bracktix')
+@section('title', 'Welcome to AI ESPORTS MASTERCUP')
 @section('description', 'Advanced ticketing and event management system')
 
 @section('content')
@@ -8,8 +8,8 @@
         <div class="welcome-icon">
             <i class="fas fa-rocket"></i>
         </div>
-        <h2 class="mb-3">Welcome to Bracktix Installer</h2>
-        <p class="lead">Thank you for choosing Bracktix - the ultimate ticketing and event management system!</p>
+<h2 class="mb-3">Welcome to AI ESPORTS MASTERCUP Installer</h2>
+<p class="lead">Thank you for choosing AI ESPORTS MASTERCUP - the ultimate esports tournament platform!</p>
         <p class="mb-4">This wizard will guide you through the installation process. Before we begin, please make sure you have:</p>
     </div>
     
@@ -49,7 +49,7 @@
             </div>
             <div>
                 <h5 class="alert-heading">Important Information</h5>
-                <p class="mb-0">This installation will set up your Bracktix application with all necessary tables and initial data. Make sure your server meets all requirements before proceeding.</p>
+<p class="mb-0">This installation will set up your AI ESPORTS MASTERCUP application with all necessary tables and initial data. Make sure your server meets all requirements before proceeding.</p>
             </div>
         </div>
     </div>
@@ -60,4 +60,4 @@
     <a href="{{ route('installation.requirements') }}" class="btn btn-primary">
         <i class="fas fa-arrow-right me-1"></i> Get Started
     </a>
-@endsection 
+@endsection

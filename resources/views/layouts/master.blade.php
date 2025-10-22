@@ -85,7 +85,7 @@
             $("body").toggleClass("sidebar-toggled");
             $("#adminSidebar").toggleClass("collapsed");
             $("#adminTopbar").toggleClass("sidebar-collapsed");
-            $(".content-wrapper").toggleClass("sidebar-collapsed");
+            $("#content-wrapper").toggleClass("sidebar-collapsed");
             
             if ($("body").hasClass("sidebar-toggled")) {
                 $('.sidebar .collapse').collapse('hide');
@@ -97,7 +97,7 @@
             if (window.innerWidth < 768) {
                 $("#adminSidebar").addClass("collapsed");
                 $("#adminTopbar").addClass("sidebar-collapsed");
-                $(".content-wrapper").addClass("sidebar-collapsed");
+                $("#content-wrapper").addClass("sidebar-collapsed");
             }
         }
         

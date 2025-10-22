@@ -18,19 +18,19 @@
             <div class="col-lg-6 mb-4 mb-lg-0">
                 <div class="about-card">
                     <div class="about-image">
-                        <img src="{{ asset('assets_front/images/about-image.jpg') }}" alt="About Bractix" class="img-fluid rounded">
+<img src="{{ asset('assets_front/images/about-image.jpg') }}" alt="About AI ESPORTS MASTERCUP" class="img-fluid rounded">
                     </div>
                 </div>
             </div>
             
             <div class="col-lg-6">
                 <div class="about-content">
-                    <h2>We Are <span class="text-gradient">Bractix</span></h2>
-                    <p>Founded in 2020, Bractix is a leading esports tournament platform that enables gamers of all skill levels to compete in a variety of games and formats. Our mission is to create a seamless and enjoyable competitive experience for players around the world.</p>
+<h2>We Are <span class="text-gradient">AI ESPORTS MASTERCUP</span></h2>
+<p>Founded in 2020, AI ESPORTS MASTERCUP is a leading esports tournament platform that enables gamers of all skill levels to compete in a variety of games and formats. Our mission is to create a seamless and enjoyable competitive experience for players around the world.</p>
                     
                     <p>With our advanced tournament management system, players can easily create, join, and manage tournaments across multiple popular games. Our platform offers various tournament formats including single elimination, double elimination, and Swiss system.</p>
                     
-                    <p>Whether you're a casual gamer looking for some friendly competition or an aspiring professional seeking to make your mark, Bractix provides the tools and platform you need to showcase your skills and connect with the gaming community.</p>
+<p>Whether you're a casual gamer looking for some friendly competition or an aspiring professional seeking to make your mark, AI ESPORTS MASTERCUP provides the tools and platform you need to showcase your skills and connect with the gaming community.</p>
                     
                     <div class="about-stats mt-4">
                         <div class="row">
@@ -100,7 +100,7 @@
         <div class="row">
             <div class="col-12 text-center mb-4">
                 <h2 class="section-title">Meet Our <span class="text-gradient">Team</span></h2>
-                <p class="lead">The people behind Bractix</p>
+<p class="lead">The people behind AI ESPORTS MASTERCUP</p>
             </div>
             @if (count($teams)>0)
                 @foreach ($teams as $team)

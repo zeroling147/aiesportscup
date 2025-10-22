@@ -289,7 +289,7 @@
                             <div class="mb-4">
                                 <h6 class="fw-semibold"><i class="fas fa-coins me-2 text-warning"></i>About Coins</h6>
                                 <p class="text-muted small mb-0">
-                                    Coins are the in-game currency used in Bractix. 1 coin is equivalent to 1 USD. 
+    Coins are the in-game currency used in AI ESPORTS MASTERCUP. 1 coin is equivalent to 1 USD.
                                     You can use coins to enter tournaments, buy memberships, and more.
                                 </p>
                             </div>

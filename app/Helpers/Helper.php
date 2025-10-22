@@ -234,7 +234,7 @@ function getMedia($mediapath,$media_type="")
         $uniqueFileName .= $sanitizedFileName . '-' . uniqid() . '.' . $extension;
         $destinationPath = public_path($dir);
         
-        // 确保目录存在
+        // Ensure directory exists
         if (!is_dir($destinationPath)) {
             mkdir($destinationPath, 0755, true);
         }
@@ -244,7 +244,7 @@ function getMedia($mediapath,$media_type="")
         try {
             $media->move($destinationPath, $uniqueFileName);
         } catch (\Exception $e) {
-            // 记录错误并抛出更详细的异常
+            // Log error and throw more detailed exception
             Log::error('File upload failed: ' . $e->getMessage(), [
                 'destination' => $destinationPath,
                 'filename' => $uniqueFileName,
@@ -573,4 +573,51 @@ function getMedia($mediapath,$media_type="")
             // DB::statement($sql);
         } 
     }
+
+function uploadFile($file, $directory = 'uploads')
+{
+    if (!$file || !$file->isValid()) {
+        return null;
+    }
+    
+    $extension = $file->getClientOriginalExtension();
+    $filename = time() . '_' . uniqid() . '.' . $extension;
+    
+    $path = 'uploads/' . $directory . '/' . date('Y') . '/' . date('m');
+    $destinationPath = public_path($path);
+    
+    // Create directory if it doesn't exist
+    if (!is_dir($destinationPath)) {
+        mkdir($destinationPath, 0755, true);
+    }
+    
+    try {
+        $file->move($destinationPath, $filename);
+        return $path . '/' . $filename;
+    } catch (\Exception $e) {
+        Log::error('File upload failed: ' . $e->getMessage());
+        return null;
+    }
+}
+
+function deleteFile($filePath)
+{
+    if (empty($filePath)) {
+        return false;
+    }
+    
+    $fullPath = public_path($filePath);
+    
+    if (file_exists($fullPath)) {
+        try {
+            unlink($fullPath);
+            return true;
+        } catch (\Exception $e) {
+            Log::error('File deletion failed: ' . $e->getMessage());
+            return false;
+        }
+    }
+    
+    return false;
+}
 

@@ -20,7 +20,7 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label for="app_name" class="form-label">Site Name</label>
-                        <input type="text" class="form-control @error('app_name') is-invalid @enderror" id="app_name" name="app_name" value="{{ old('app_name', 'Bracktix') }}" required>
+<input type="text" class="form-control @error('app_name') is-invalid @enderror" id="app_name" name="app_name" value="{{ old('app_name', 'AI ESPORTS MASTERCUP') }}" required>
                         @error('app_name')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -154,4 +154,4 @@
         });
     });
 </script>
-@endsection 
+@endsection

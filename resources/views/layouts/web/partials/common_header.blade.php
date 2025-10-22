@@ -38,6 +38,11 @@
                         </div>
 
                         <div class="accordion-item">
+                            <a href="{{ route('learning.index') }}" class="accordion-button without-sub-menu"
+                                type="button">{{ __('Learning') }}</a>
+                        </div>
+
+                        <div class="accordion-item">
                             <a href="" class="accordion-button collapsed" type="button"
                                 data-bs-toggle="collapse" data-bs-target="#support-menu" aria-expanded="false"
                                 aria-controls="support-menu">{{ __('Pages') }}</a>
@@ -99,6 +104,11 @@
                     <li class="nav-item">
                         <a class="nav-link" aria-current="page"
                             href="{{ route('plan.index') }}">{{ __('Pricing') }}</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page"
+                            href="{{ route('learning.index') }}">{{ __('Learning') }}</a>
                     </li>
 
                     <li class="nav-item menu-dropdown">

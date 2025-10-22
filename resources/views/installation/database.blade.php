@@ -75,17 +75,7 @@
                     @endif
                     <div class="form-text">The password to access your database</div>
                 </div>
-                 <div class="mb-3">
-                    <label for="db_password" class="form-label">Envato Purchase Code</label>
-                    <div class="input-group">
-                        <input type="text" class="form-control {{ $errors->has('purchase_code') ? 'is-invalid' : '' }}" id="purchase_code" name="purchase_code" value="{{ old('purchase_code') }}" required>
-                        
-                    </div>
-                    @if($errors->has('purchase_code'))
-                        <div class="invalid-feedback d-block">{{ $errors->first('purchase_code') }}</div>
-                    @endif
-                    <div class="form-text">Envato Purchase Code</div>
-                </div>
+                
             </div>
         </div>
         
@@ -133,4 +123,4 @@
         });
     });
 </script>
-@endsection 
+@endsection

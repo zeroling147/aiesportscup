@@ -123,111 +123,33 @@ class InstallationController extends Controller
      */
     public function databaseSetup(Request $request)
     {
-        
         $data = $request->validate([
             'db_host' => 'required|string',
             'db_port' => 'required|string',
             'db_name' => 'required|string',
             'db_username' => 'required|string',
-            'purchase_code' => 'required|string',
         ]);
 
         $data['db_password'] = $request->db_password ?? '';
         try {
-            $purchase_code = $request->purchase_code;
-            $domain = $request->getHost();
-            $verification = $this->verifyPurchaseCode($purchase_code, $domain);
-
-            if ($verification == 1) {
-                $result = $this->runSqlFile($data);
-                if ($result !== true) {
-                    return redirect()->back()->with('error', $result);
-                }
-
-                // Update environment and mark as installed
-                $this->updateEnvFile($data);
-                $this->setEnvInstalled();
-
-                // Verify purchase
-                Artisan::call('optimize:clear');
-
-                return redirect('/')->with('success', 'Application installed successfully.');
-            } else {
-                // If verification fails, show the error message from the response
-                return redirect()->back()->with('error', $verification['message']);
+            // Run SQL import and proceed without purchase code verification
+            $result = $this->runSqlFile($data);
+            if ($result !== true) {
+                return redirect()->back()->with('error', $result);
             }
+
+            // Update environment and mark as installed
+            $this->updateEnvFile($data);
+            $this->setEnvInstalled();
+
+            Artisan::call('optimize:clear');
+
+            return redirect('/')->with('success', 'Application installed successfully.');
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Setup failed: ' . $e->getMessage());
         }
     }
-
-    public function verifyPurchaseCode($purchase_code, $domain)
-    {
-        $domain = request()->root();
-
-        $verificationUrl = "https://verify.sadacode.com/index.php";
-        $postData = [
-            'purchase_code' => $purchase_code,
-            'domain_name' => $domain,
-            'product' => 58369649,
-            'verify_email' => 'admin@gmail.com'
-        ];
-
-        // Initialize cURL session
-        $ch = curl_init();
-
-        // Set cURL options
-        curl_setopt($ch, CURLOPT_URL, $verificationUrl);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_POST, true); // Set to POST request
-        curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($postData)); // Attach the POST data
-        curl_setopt($ch, CURLOPT_TIMEOUT, 30);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // Don't verify the peer's SSL certificate (for development or testing purposes)
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);     // Don't verify the host name against the certificate
-
-        // Execute the cURL request
-        $response = curl_exec($ch);
-        
-        // Check if the response is false (cURL failed)
-        if ($response === false) {
-            $error = curl_error($ch);
-            // Log the cURL error or return it
-            return ['status' => 'error', 'message' => 'cURL Error: ' . $error];
-        }
-
-        curl_close($ch);
-
-        // Check if the response is empty
-        if (empty($response)) {
-            return ['status' => 'error', 'message' => 'No response from server.'];
-        }
-
-        // Decode the response
-        $response = json_decode($response);
-
-        // Check if the response is valid
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            return ['status' => 'error', 'message' => 'Invalid JSON response from server.'];
-        }
-
-        // If the response status is success
-        if (isset($response->status) && $response->status == 'success') {
-            $purchasecodefilePath = base_path('purchase_code.txt');
-            if (!file_exists($purchasecodefilePath)) {
-                file_put_contents($purchasecodefilePath, 'WRITE_PURCHASECODE');
-            }
-            $purchasecodefile = file_get_contents($purchasecodefilePath);
-            $changeabletext = str_replace('WRITE_PURCHASECODE', $purchase_code, $purchasecodefile);
-            file_put_contents($purchasecodefilePath, $changeabletext);
-            Session::put('verify', 1);
-
-            // Return success (1)
-            return 1;
-        } else {
-            // If status is error, return error message and status
-            return ['status' => 'error', 'message' => isset($response->message) ? $response->message : 'Unknown error'];
-        }
-    }
+    
 
     protected function setEnvInstalled()
     {

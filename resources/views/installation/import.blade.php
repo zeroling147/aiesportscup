@@ -19,7 +19,7 @@
                 </div>
                 <div>
                     <h5 class="alert-heading">Database Import Information</h5>
-                    <p class="mb-0">This process will create all necessary tables and import initial data required for Bracktix to function. This might take a few minutes depending on your server speed.</p>
+<p class="mb-0">This process will create all necessary tables and import initial data required for AI ESPORTS MASTERCUP to function. This might take a few minutes depending on your server speed.</p>
                 </div>
             </div>
         </div>
@@ -115,4 +115,4 @@
         });
     });
 </script>
-@endsection 
+@endsection

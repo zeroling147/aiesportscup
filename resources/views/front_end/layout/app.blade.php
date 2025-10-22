@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', getvalue('site_name', 'Bractix') . ' | ' . getvalue('site_title', 'The Ultimate Esports Tournament Platform'))</title>
+<title>@yield('title', getvalue('site_name', 'AI ESPORTS MASTERCUP') . ' | ' . getvalue('site_title', 'The Ultimate Esports Tournament Platform'))</title>
     <link rel="icon" type="image/png" href="{{ getMedia(getvalue('favicon')) }}">
     <!-- Bootstrap 5.3 CSS -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
@@ -29,11 +29,14 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
     <!-- Swiper JS -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
     <!-- AOS Animation JS -->
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
     <!-- Custom JS -->
+    <script src="{{ asset('assets/web/js/custom.js') }}"></script>
     <script>
         // Initialize AOS
         AOS.init({
@@ -47,4 +50,4 @@
     </script>
     @yield('scripts')
 </body>
-</html> 
+</html>

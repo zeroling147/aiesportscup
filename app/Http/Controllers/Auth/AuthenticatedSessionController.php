@@ -58,59 +58,77 @@ class AuthenticatedSessionController extends Controller
     {
         return Socialite::driver('google')->redirect();
     }
-    public function handleSocialCallback($provider )
+    
+    public function handleGoogleCallback(Request $request)
     {
-        $providerUser = Socialite::driver($provider)->user();
-        $user = User::where('email',$providerUser->getEmail())->first();
-        if (empty($user)) {
-            $imageContent = file_get_contents($providerUser->getAvatar());
-            $uploadPath = public_path('uploads/profile_image/');
+        try {
+            $providerUser = Socialite::driver('google')->user();
+            $user = User::where('email', $providerUser->getEmail())->first();
+            
+            if (empty($user)) {
+                // Download and save user avatar
+                $imageContent = file_get_contents($providerUser->getAvatar());
+                $uploadPath = public_path('uploads/profile_image/');
 
-            // Ensure the directory exists
-            if (!File::exists($uploadPath)) {
-                File::makeDirectory($uploadPath, 0777, true, true);
+                // Ensure the directory exists
+                if (!File::exists($uploadPath)) {
+                    File::makeDirectory($uploadPath, 0777, true, true);
+                }
+
+                // Generate unique filename
+                $imageName = uniqid() . '.jpg';
+                $imagePath = $uploadPath . $imageName;
+                file_put_contents($imagePath, $imageContent);
+
+                // Parse user name
+                $full_name = $providerUser->getName();
+                $username = explode('@', $providerUser->getEmail())[0];
+                $name_parts = explode(' ', $full_name);
+                $first_name = $name_parts[0];
+                $last_name = count($name_parts) > 1 ? end($name_parts) : '';
+
+                // Create new user
+                $user = User::create([
+                    'first_name' => $first_name,
+                    'last_name' => $last_name,
+                    'name' => $full_name,
+                    'email' => $providerUser->getEmail(),
+                    'google_id' => $providerUser->getId(),
+                    'avatar' => 'uploads/profile_image/' . $imageName,
+                    'password' => bcrypt(rand(10000, 99999) . time()),
+                    'email_verified_at' => now(),
+                    'username' => $username,
+                    'device_model' => '',
+                    'device_id' => '',
+                    'image' => 'uploads/profile_image/' . $imageName,
+                    'user_type' => 0,
+                ]);
+            } else {
+                // Update existing user's Google ID if not set
+                if (empty($user->google_id)) {
+                    $user->google_id = $providerUser->getId();
+                }
+                
+                // Verify email if not verified
+                if (empty($user->email_verified_at)) {
+                    $user->email_verified_at = now();
+                }
+                
+                $user->save();
             }
 
-            // 5. Generate unique filename
-            $imageName = uniqid() . '.jpg';
-            $imagePath = $uploadPath . $imageName;
-
-            file_put_contents($imagePath, $imageContent);
-            $full_name = $providerUser->getName();
-            $username = explode('@', $providerUser->getEmail())[0];
-            $name_parts = explode(' ', $full_name);
-            $first_name = $name_parts[0];
-            $last_name = end($name_parts);
-            $password =  rand(10000,99999).time();
-            $user = New User;
-            $user->first_name = $first_name;
-            $user->last_name = $last_name;
-            $user->email = $providerUser->getEmail();
-            $user->password=$password;
-            $user->provider=$provider;
-            $user->email_verified_at =now();
-            $user->username = $username;
-            $user->device_model = '';
-            $user->device_id = '';
-            $user->image = 'uploads/profile_image/' . $imageName;
-            $user->user_type = 0;
-            $user->save();
+            Auth::login($user);
+            
+            if ($user->roles()->exists()) {
+                session()->flash('message', 'Welcome Back ' . $user->username);
+                return redirect()->route('admin.dashboard.index');
+            } else {
+                session()->flash('success', 'Welcome Back ' . $user->username);
+                return redirect()->route('dashboard.index');
+            }
+            
+        } catch (\Exception $e) {
+            return redirect()->route('login')->with('error', 'Google登录失败，请重试。');
         }
-
-        if(empty($user->email_verified_at))
-        {
-            $user->email_verified_at =now();
-            $user->update();
-        }
-        Auth::login($user);
-        if ($user->roles()->exists()) {
-            session()->flash('message', 'Welcome Back '.$user->username);
-            return redirect()->route('admin.dashboard.index');
-        }
-        else{
-            // session()->flash('success', 'Welcome Back '.$user->username);
-            return redirect()->route('dashboard.index');
-        }
-
     }
 }

@@ -1,4 +1,4 @@
-<nav class="admin-topbar navbar navbar-expand navbar-light bg-white shadow-sm" id="adminTopbar">
+<nav class="admin-topbar navbar navbar-expand navbar-dark admin-header-bg shadow-sm" id="adminTopbar">
     <!-- Sidebar Toggle (Topbar) -->
     <button id="sidebarToggleTop" class="sidebar-toggle me-3">
         <i class="fas fa-bars"></i>

@@ -1,286 +1,664 @@
-/* Form Labels - Ensure proper visibility */
-.form-group label,
-.form-label,
-label {
-    color: #191919 !important;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-}
-
-/* Override any table styles affecting form labels */
-.card-body label,
-.container-fluid label,
-.form-control + label,
-form label {
-    color: #191919 !important;
-}
-
-/* Ensure blog form labels are visible */
-.blog-form label,
-#add_blog label {
-    color: #191919 !important;
-}
-.floatright{
-    float:right;
-}
-
-/* Form Labels - Ensure proper visibility */
-.form-group label,
-.form-label,
-label {
-    color: #191919 !important;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-}
-
-/* Override any table styles affecting form labels */
-.card-body label,
-.container-fluid label,
-.form-control + label,
-.dataTables_info,.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6,
-form label {
-    color: #191919 !important;
-}
-.nav-link:hover{
-    color: #1e237d !important;
-}
-
-.floatright{
-    float: right;
-}
-
-.table th {
-    color: #191919 ;
-}
-.table td {
-    color: #191919 ;
-}
-
-.select2-container--default .select2-selection--multiple .select2-selection__choice__display{
-    color: #191919 ; 
-}
-.dropdown-menu,.dropdown-user-info{
-    background: white;
-    border-color: white;
-}
-.dropdown-menu .dropdown-item:hover{
-    background-color: #f8f8f8;
-}
-
 /* ============================================
-   MINIMALISTIC WITHDRAW REQUEST STYLES  
+   ADMIN DASHBOARD - #252b3d游戏风格主题
    ============================================ */
 
-/* Clean card shadows */
-.card.shadow-sm {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
-    border: 1px solid #e9ecef !important;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .btn {
-        width: 100%;
-        margin-bottom: 0.5rem;
-    }
+/* CSS变量定义 - 新游戏风格配色方案 */
+:root {
+    /* 主要背景色 */
+    --admin-bg: linear-gradient(135deg, #0a0e1a 0%, #1a1f2e 100%);
+    --admin-surface-bg: #1a1f2e;
+    --admin-card-bg: linear-gradient(135deg, #252b3d 0%, #2d3548 50%, #3d4458 100%);
     
-    .fs-2 {
-        font-size: 1.75rem !important;
-    }
+    /* 文字颜色 */
+    --admin-text-primary: #ffffff;
+    --admin-text-secondary: #ffffff;
+    --admin-text-muted: rgba(255, 255, 255, 0.8);
+    
+    /* 边框和分割线 */
+    --admin-border: #3d4458;
+    --admin-border-light: rgba(61, 68, 88, 0.5);
+    
+    /* 强调色和主题色 */
+    --admin-primary: #7b5cdb;
+    --admin-game-main: #00d4ff;
+    --admin-secondary: #ff6b35;
+    --admin-accent: #7c3aed;
+    
+    /* 状态颜色 */
+    --admin-success: #10b981;
+    --admin-warning: #f59e0b;
+    --admin-danger: #ef4444;
+    
+    /* 悬停和交互色 */
+    --admin-hover-bg: #2d3548;
+    --admin-glow: rgba(0, 212, 255, 0.3);
+    
+    /* 霓虹游戏风格色彩 */
+    --admin-neon-green: #39ff14;
+    --admin-neon-pink: #ff36ab;
+    --admin-neon-blue: #36c6ff;
+    --admin-cyber-yellow: #ffd700;
+    --admin-cyber-purple: #9933ff;
+    --admin-cyber-cyan: #00ffe5;
+    
+    /* 阴影效果 */
+    --admin-shadow: 0 8px 32px rgba(10, 14, 26, 0.6);
+    --admin-shadow-hover: 0 12px 40px rgba(10, 14, 26, 0.8);
+    --admin-shadow-glow: 0 0 20px var(--admin-glow);
 }
 
 /* ============================================
-   BREADCRUMB NAVIGATION STYLES  
+   全局样式重置
    ============================================ */
-
-/* Main breadcrumb container */
-.section-header-breadcrumb {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    padding: 0;
-    margin: 0;
-    list-style: none;
-    background: transparent;
-    border-radius: 6px;
-    margin-bottom: 20px;
+body {
+    background: var(--admin-bg) !important;
+    color: var(--admin-text-primary) !important;
 }
 
-/* Individual breadcrumb items */
-.breadcrumb-item {
-    display: flex;
-    align-items: center;
-    font-size: 0.875rem;
-    font-weight: 400;
-    color: #6c757d;
+#wrapper {
+    background: var(--admin-bg) !important;
+}
+
+#content-wrapper {
+    background: var(--admin-bg) !important;
+}
+
+#content {
+    background: var(--admin-bg) !important;
+}
+
+.container-fluid {
+    background: transparent !important;
+}
+
+/* ============================================
+   欢迎区域样式
+   ============================================ */
+.welcome-section {
+    background: var(--admin-card-bg) !important;
+    border-radius: 16px !important;
+    padding: 2rem !important;
+    margin-bottom: 2rem !important;
+    border: 1px solid var(--admin-border) !important;
+    box-shadow: var(--admin-shadow), 0 0 40px rgba(255, 255, 255, 0.05) !important;
     position: relative;
-    transition: all 0.2s ease-in-out;
+    overflow: hidden;
 }
 
-/* Add separators between breadcrumb items */
-.breadcrumb-item + .breadcrumb-item::before {
-    content: "/";
-    display: inline-block;
-    padding: 0 0.75rem;
-    color: #dee2e6;
-    font-weight: 300;
-}
-
-/* Breadcrumb links */
-.breadcrumb-item a {
-    color: #495057;
-    text-decoration: none;
-    font-weight: 500;
-    transition: all 0.2s ease-in-out;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    display: inline-block;
-}
-
-/* Hover effects for links */
-.breadcrumb-item a:hover {
-    color: #007bff;
-    background-color: #f8f9fa;
-    text-decoration: none;
-    transform: translateY(-1px);
-}
-
-/* Active breadcrumb item */
-.breadcrumb-item.active {
-    color: #343a40;
-    font-weight: 600;
-    padding: 0.25rem 0.5rem;
-    background-color: #e9ecef;
-    border-radius: 4px;
-    position: relative;
-}
-
-/* Active item subtle highlight */
-.breadcrumb-item.active::after {
-    content: "";
+.welcome-section::before {
+    content: '';
     position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 20px;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, #ffffff 50%, transparent 100%);
+    opacity: 0.3;
+}
+
+.welcome-section h2 {
+    color: var(--admin-text-primary) !important;
+    font-weight: 700 !important;
+    font-size: 2rem !important;
+    margin-bottom: 0.5rem !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-section .text-muted {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 1.1rem !important;
+    font-weight: 400 !important;
+    position: relative;
+    z-index: 2;
+}
+
+/* ============================================
+   统计卡片样式
+   ============================================ */
+.stats-container {
+    margin-bottom: 2rem;
+}
+
+.stat-card-modern {
+    background: var(--admin-card-bg) !important;
+    border-radius: 16px !important;
+    padding: 24px !important;
+    border: 1px solid var(--admin-border) !important;
+    box-shadow: var(--admin-shadow) !important;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.5s ease-out forwards;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.stat-card-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
     height: 2px;
-    background-color: #007bff;
-    border-radius: 1px;
-    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent 0%, #ffffff 50%, transparent 100%);
+    opacity: 0.8;
 }
 
-/* First item special styling (Home/Dashboard) */
-.breadcrumb-item:first-child a {
-    padding-left: 0;
+.stat-card-modern:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--admin-shadow-hover) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
 }
 
-.breadcrumb-item:first-child a::before {
-    content: "🏠";
-    margin-right: 0.5rem;
-    font-size: 0.75rem;
+.stat-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 20px;
+    position: relative;
+    overflow: hidden;
 }
 
+.stat-card-icon::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: width 0.3s ease;
+    z-index: -1;
+}
 
+.stat-card-modern:hover .stat-card-icon::before {
+    width: 100%;
+}
 
-/* Mobile responsive breadcrumbs */
+.stat-card-icon.bg-primary-soft {
+    background: linear-gradient(135deg, #252b3d 0%, #3e4458 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(37, 43, 61, 0.3);
+}
+
+.stat-card-icon.bg-success-soft {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.stat-card-icon.bg-info-soft {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+.stat-card-icon.bg-warning-soft {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.stat-card-icon.bg-danger-soft {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.stat-card-icon.bg-purple-soft {
+    background: linear-gradient(135deg, #252b3d 0%, #3e4458 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(37, 43, 61, 0.3);
+}
+
+.stat-card-info h3.stat-value {
+    color: #ffffff !important;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.stat-card-info .stat-label {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+.stat-card-progress {
+    margin-top: auto;
+}
+
+.stat-card-progress .progress {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.stat-card-progress .progress-bar {
+    background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.7) 100%);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+/* ============================================
+   仪表板卡片样式
+   ============================================ */
+.dashboard-card {
+    background: var(--admin-card-bg) !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--admin-border) !important;
+    box-shadow: var(--admin-shadow) !important;
+    transition: all 0.3s ease !important;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.dashboard-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--admin-game-main) 50%, transparent 100%);
+    opacity: 0.8;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--admin-shadow-hover) !important;
+    border-color: var(--admin-game-main) !important;
+}
+
+.dashboard-card-header {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-bottom: 1px solid var(--admin-border) !important;
+    padding: 1.5rem !important;
+    border-radius: 16px 16px 0 0 !important;
+    position: relative;
+    z-index: 2;
+}
+
+.dashboard-card-header h6 {
+    color: var(--admin-text-primary) !important;
+    font-weight: 600 !important;
+    font-size: 1.1rem !important;
+    margin-bottom: 0 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dashboard-card-tools .btn {
+    background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-accent) 100%) !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    padding: 8px 16px !important;
+    font-weight: 500 !important;
+    font-size: 0.875rem !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 12px rgba(123, 92, 219, 0.3) !important;
+}
+
+.dashboard-card-tools .btn:hover {
+    background: linear-gradient(135deg, var(--admin-accent) 0%, var(--admin-game-main) 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: var(--admin-shadow-glow) !important;
+    border-color: var(--admin-game-main) !important;
+}
+
+.dashboard-card-tools .btn i {
+    color: #ffffff !important;
+    margin-right: 4px !important;
+}
+
+.dashboard-card-body {
+    position: relative;
+    z-index: 2;
+}
+
+/* ============================================
+   DataTables 样式覆盖
+   ============================================ */
+#myTable tbody td {
+    color: #ffffff !important;
+}
+
+#myTable tbody tr td {
+    color: #ffffff !important;
+}
+
+table.dataTable tbody td {
+    color: #ffffff !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd) td {
+    color: #ffffff !important;
+}
+
+.table-hover tbody tr:hover td {
+    color: #ffffff !important;
+}
+
+/* ============================================
+   表格样式
+   ============================================ */
+.dashboard-card .table-responsive {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+    background: var(--admin-surface-bg) !important;
+    border: 1px solid var(--admin-border) !important;
+}
+
+.dashboard-card .table {
+    color: var(--admin-text-primary) !important;
+    margin-bottom: 0 !important;
+    background: transparent !important;
+}
+
+.dashboard-card .table thead th {
+    background: var(--admin-hover-bg) !important;
+    color: var(--admin-text-primary) !important;
+    border-color: var(--admin-border) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 1px !important;
+    padding: 16px !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dashboard-card .table tbody td {
+    color: #ffffff !important;
+    border-color: var(--admin-border) !important;
+    padding: 16px !important;
+    background: transparent !important;
+}
+
+.dashboard-card .table tbody tr {
+    background: transparent !important;
+}
+
+.dashboard-card .table tbody tr:hover {
+    background: var(--admin-hover-bg) !important;
+}
+
+.dashboard-card .table tbody tr:hover td {
+    color: var(--admin-text-primary) !important;
+}
+
+/* ============================================
+   表格内元素样式
+   ============================================ */
+.dashboard-card .avatar {
+    background: linear-gradient(135deg, #252b3d 0%, #3e4458 100%) !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(37, 43, 61, 0.3) !important;
+}
+
+.dashboard-card .method-badge {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    padding: 4px 12px !important;
+    border-radius: 6px !important;
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    border: 1px solid var(--admin-border) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+.dashboard-card .method-badge.badge-warning {
+    background: rgba(245, 158, 11, 0.2) !important;
+    color: var(--admin-warning) !important;
+    border-color: rgba(245, 158, 11, 0.3) !important;
+}
+
+.dashboard-card .method-badge.badge-success {
+    background: rgba(16, 185, 129, 0.2) !important;
+    color: var(--admin-success) !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+.dashboard-card .method-badge.badge-danger {
+    background: rgba(239, 68, 68, 0.2) !important;
+    color: var(--admin-danger) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+/* ============================================
+   链接样式
+   ============================================ */
+a {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+}
+
+a:hover {
+    color: var(--admin-game-main) !important;
+    text-shadow: 0 0 8px var(--admin-glow) !important;
+}
+
+/* ============================================
+   粘性页脚
+   ============================================ */
+.sticky-footer {
+    background: var(--admin-card-bg) !important;
+    border-top: 1px solid var(--admin-border) !important;
+    color: var(--admin-text-secondary) !important;
+}
+
+/* ============================================
+   表单元素样式
+   ============================================ */
+.form-label {
+    color: var(--admin-text-primary) !important;
+    font-weight: 500 !important;
+}
+
+.card-header h6 {
+    color: var(--admin-text-primary) !important;
+    font-weight: 600 !important;
+}
+
+/* ============================================
+   按钮样式
+   ============================================ */
+.btn-primary {
+    background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-accent) 100%) !important;
+    border: 1px solid var(--admin-border) !important;
+    color: #ffffff !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 12px rgba(123, 92, 219, 0.3) !important;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--admin-accent) 0%, var(--admin-primary) 100%) !important;
+    border-color: var(--admin-game-main) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: var(--admin-shadow-glow) !important;
+    color: #ffffff !important;
+}
+
+/* ============================================
+   卡片样式
+   ============================================ */
+.card {
+    background: var(--admin-card-bg) !important;
+    border: 1px solid var(--admin-border) !important;
+    box-shadow: var(--admin-shadow) !important;
+}
+
+.card-header {
+    background: var(--admin-hover-bg) !important;
+    border-bottom: 1px solid var(--admin-border) !important;
+}
+
+.card-body {
+    background: transparent !important;
+}
+
+/* ============================================
+   响应式设计
+   ============================================ */
 @media (max-width: 768px) {
-    .section-header-breadcrumb {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.25rem;
+    .welcome-section {
+        padding: 1.5rem !important;
     }
     
-    .breadcrumb-item {
-        font-size: 0.8rem;
-    }
-    
-    .breadcrumb-item + .breadcrumb-item::before {
-        content: "↳";
-        padding: 0 0.5rem 0 0;
-        color: #007bff;
-    }
-    
-    .breadcrumb-item:not(:first-child) {
-        margin-left: 1rem;
-    }
-}
-
-/* Small screens - stack vertically */
-@media (max-width: 576px) {
-    .section-header-breadcrumb {
+    .stat-card-modern {
+        padding: 1.5rem !important;
         margin-bottom: 1rem;
     }
     
-    .breadcrumb-item {
-        font-size: 0.75rem;
-        margin-bottom: 0.125rem;
-    }
-    
-    .breadcrumb-item + .breadcrumb-item::before {
-        content: "";
-        padding: 0;
-    }
-    
-    .breadcrumb-item:not(:first-child)::before {
-        content: "└─";
-        color: #6c757d;
-        margin-right: 0.5rem;
+    .stat-card-info h3.stat-value {
+        font-size: 1.8rem;
     }
 }
 
-/* Dark theme support (if needed) */
-@media (prefers-color-scheme: dark) {
-    .breadcrumb-item {
-        color: #adb5bd;
-    }
-    
-    .breadcrumb-item a {
-        color: #dee2e6;
-    }
-    
-    .breadcrumb-item a:hover {
-        color: #80bdff;
-        background-color: #343a40;
-    }
-    
-    .breadcrumb-item.active {
-        color: #f8f9fa;
-        background-color: #495057;
-    }
-    
-    .breadcrumb-item + .breadcrumb-item::before {
-        color: #6c757d;
-    }
+/* ============================================
+   顶部导航栏样式
+   ============================================ */
+.admin-header-bg {
+    background: var(--admin-bg) !important;
+    border-bottom: 1px solid var(--admin-border) !important;
+    box-shadow: var(--admin-shadow) !important;
 }
 
-/* Animation for breadcrumb items on page load */
-.breadcrumb-item {
-    opacity: 0;
-    transform: translateX(-10px);
-    animation: breadcrumbFadeIn 0.3s ease-out forwards;
+.admin-topbar {
+    background: transparent !important;
 }
 
-.breadcrumb-item:nth-child(1) { animation-delay: 0.1s; }
-.breadcrumb-item:nth-child(2) { animation-delay: 0.2s; }
-.breadcrumb-item:nth-child(3) { animation-delay: 0.3s; }
-.breadcrumb-item:nth-child(4) { animation-delay: 0.4s; }
-
-@keyframes breadcrumbFadeIn {
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+.admin-topbar .sidebar-toggle {
+    color: var(--admin-text-primary) !important;
+    background: var(--admin-hover-bg) !important;
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    transition: all 0.3s ease !important;
 }
 
-/* Accessibility improvements */
-.breadcrumb-item a:focus {
-    outline: 2px solid #007bff;
-    outline-offset: 2px;
-    border-radius: 4px;
+.admin-topbar .sidebar-toggle:hover {
+    background: var(--admin-primary) !important;
+    border-color: var(--admin-game-main) !important;
+    color: var(--admin-text-primary) !important;
+    box-shadow: var(--admin-shadow-glow) !important;
 }
 
-/* Print styles */
-@media print {
-    .section-header-breadcrumb {
-        display: none;
-    }
+.admin-topbar .btn {
+    background: var(--admin-hover-bg) !important;
+    border: 1px solid var(--admin-border) !important;
+    color: var(--admin-text-primary) !important;
+    border-radius: 8px !important;
+    padding: 8px 16px !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+}
+
+.admin-topbar .btn:hover {
+    background: var(--admin-primary) !important;
+    border-color: var(--admin-game-main) !important;
+    color: var(--admin-text-primary) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: var(--admin-shadow-glow) !important;
+}
+
+.admin-topbar .nav-link {
+    color: var(--admin-text-secondary) !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+}
+
+.admin-topbar .nav-link:hover {
+    color: var(--admin-game-main) !important;
+    background: var(--admin-hover-bg) !important;
+}
+
+.admin-topbar .user-dropdown {
+    background: var(--admin-hover-bg) !important;
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 25px !important;
+    padding: 4px 12px !important;
+    transition: all 0.3s ease !important;
+}
+
+.admin-topbar .user-dropdown:hover {
+    background: var(--admin-primary) !important;
+    border-color: var(--admin-game-main) !important;
+    box-shadow: var(--admin-shadow-glow) !important;
+}
+
+.admin-topbar .user-avatar {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50% !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    margin-right: 8px !important;
+}
+
+.admin-topbar .dropdown-divider {
+    border-color: var(--admin-border) !important;
+    margin: 8px 0 !important;
+}
+
+/* ============================================
+   下拉菜单样式
+   ============================================ */
+.dropdown-menu {
+    background: var(--admin-card-bg) !important;
+    border: 1px solid var(--admin-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 32px rgba(37, 43, 61, 0.4) !important;
+    padding: 12px !important;
+}
+
+.dropdown-user-info {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 8px !important;
+    padding: 16px !important;
+    margin-bottom: 12px !important;
+}
+
+.dropdown-user-info .user-card h6 {
+    color: var(--admin-text-primary) !important;
+}
+
+.dropdown-user-info .text-muted {
+    color: var(--admin-text-muted) !important;
+}
+
+.dropdown-item {
+    color: var(--admin-text-secondary) !important;
+    border-radius: 8px !important;
+    padding: 12px 16px !important;
+    transition: all 0.3s ease !important;
+}
+
+.dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: var(--admin-text-primary) !important;
+}
+
+.dropdown-divider {
+    border-color: var(--admin-border) !important;
+    margin: 12px 0 !important;
 }

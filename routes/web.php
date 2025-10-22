@@ -38,6 +38,10 @@ Route::get('/tournament-detail/{id}', [WebController::class, 'tournamentDetail']
 Route::get('tournaments', [WebController::class, 'tournaments'])->name('tournaments.index');
 Route::get('tournament-details/{id}', [WebController::class, 'tournament_detail'])->name('tournaments.show');
 Route::get('/brackets/{id}', [WebController::class, 'brackets'])->name('bracket');
+
+// Google OAuth Routes
+Route::get('auth/google', [AuthenticatedSessionController::class, 'redirectToGoogle'])->name('auth.google');
+Route::get('auth/google/callback', [AuthenticatedSessionController::class, 'handleGoogleCallback'])->name('auth.google.callback');
 Route::group([
   'prefix' => 'dashboard',
   'as' => 'dashboard.',
@@ -69,6 +73,7 @@ Route::group([
   Route::get('my-teams', [UserTeamController::class, 'myTeams'])->name('myteams');
   
   Route::get('edit-team/{id}', [UserTeamController::class, 'editTeam'])->name('editTeam');
+  Route::post('update-team', [UserTeamController::class, 'updateTeam'])->name('updateTeam');
   Route::get('team-details/{id}', [UserTeamController::class, 'teamDetails'])->name('teamdetails');
   Route::get('get-free-users', [UserTeamController::class, 'getFreeUsers'])->name('getfreeusers');
   Route::get('setting', [UserController::class, 'setting'])->name('setting');
@@ -98,6 +103,11 @@ Route::group([
 
   // Package routes
   Route::get('plans', [App\Http\Controllers\UserDashboard\UserController::class, 'plans'])->name('plans');
+  
+  // Course Management routes
+  Route::get('courses', [App\Http\Controllers\UserDashboard\CourseController::class, 'index'])->name('courses.index');
+  Route::get('courses/{id}', [App\Http\Controllers\UserDashboard\CourseController::class, 'show'])->name('courses.show');
+  Route::delete('courses/{id}/unenroll', [App\Http\Controllers\UserDashboard\CourseController::class, 'unenroll'])->name('courses.unenroll');
 });
 Route::prefix('web_api')->name('webapi.')->middleware(['auth'])->group(function () {
   Route::post('create-tournament', [ApiTournamentController::class, 'create'])->name('createtournament');
@@ -140,6 +150,11 @@ Route::get('news/{slug}', [NewsController::class, 'show'])->name('news.show');
 // Games routes
 Route::get('games', [WebController::class, 'games'])->name('games.index');
 Route::get('games/{id}', [WebController::class, 'game_detail'])->name('games.show');
+
+// Learning routes
+Route::get('learning', [App\Http\Controllers\LearningController::class, 'index'])->name('learning.index');
+Route::get('learning/{id}', [App\Http\Controllers\LearningController::class, 'show'])->name('learning.show');
+Route::post('learning/{id}/enroll', [App\Http\Controllers\LearningController::class, 'enroll'])->name('learning.enroll')->middleware('auth');
 
 // Tournaments routes
 

@@ -877,11 +877,11 @@ function processDeposit() {
                 }, 1000);
             }
         } else {
-            toastr.error(data.message || '充值失败');
+            toastr.error(data.message || 'Deposit failed');
         }
     })
     .catch(error => {
-        toastr.error('充值时发生错误');
+        toastr.error('Error occurred during deposit');
     });
 }
 
@@ -911,11 +911,11 @@ function processWithdraw() {
                 window.location.reload();
             }, 1000);
         } else {
-            toastr.error(data.message || '提现失败');
+            toastr.error(data.message || 'Withdrawal failed');
         }
     })
     .catch(error => {
-        toastr.error('提现时发生错误');
+        toastr.error('Error occurred during withdrawal');
     });
 }
 </script>

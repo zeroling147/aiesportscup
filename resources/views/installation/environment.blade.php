@@ -20,7 +20,7 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label for="app_name" class="form-label">Application Name</label>
-                        <input type="text" class="form-control {{ $errors->has('app_name') ? 'is-invalid' : '' }}" id="app_name" name="app_name" value="{{ old('app_name', 'Bracktix') }}" required>
+<input type="text" class="form-control {{ $errors->has('app_name') ? 'is-invalid' : '' }}" id="app_name" name="app_name" value="{{ old('app_name', 'AI ESPORTS MASTERCUP') }}" required>
                         @if($errors->has('app_name'))
                             <div class="invalid-feedback">{{ $errors->first('app_name') }}</div>
                         @endif
@@ -120,4 +120,4 @@
         });
     });
 </script>
-@endsection 
+@endsection

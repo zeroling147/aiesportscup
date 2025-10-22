@@ -12,7 +12,7 @@ class SetupPages extends Command
      *
      * @var string
      */
-    protected $signature = 'bractix:setup-pages';
+    protected $signature = 'aiesportsmastercup:setup-pages';
 
     /**
      * The console command description.
@@ -39,4 +39,4 @@ class SetupPages extends Command
         $this->info('Pages module setup complete!');
         $this->info('You can now access Pages management from the admin panel.');
     }
-} 
+}

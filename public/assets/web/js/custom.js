@@ -9,6 +9,55 @@ window.addEventListener("scroll", function () {
     }
 });
 
+// Hero Slider Swiper Initialization
+$(document).ready(function() {
+    if ($('.hero-slider').length > 0) {
+        // 获取横幅数量
+        var slideCount = $('.hero-slider .swiper-slide').length;
+        console.log('横幅数量:', slideCount); // 调试信息
+        
+        // 基础配置 - 始终只显示一个横幅
+        var swiperConfig = {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            centeredSlides: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            speed: 1000,
+            watchSlidesProgress: true,
+            watchSlidesVisibility: true,
+        };
+
+        // 根据横幅数量决定是否启用循环
+        if (slideCount > 1) {
+            swiperConfig.loop = true;
+        } else {
+            swiperConfig.loop = false;
+            swiperConfig.autoplay = false; // 只有一个横幅时不自动播放
+        }
+
+        console.log('Swiper配置:', swiperConfig); // 调试信息
+        var heroSwiper = new Swiper('.hero-slider', swiperConfig);
+        
+        // 只有一个横幅时隐藏导航按钮和分页器
+        if (slideCount <= 1) {
+            $('.swiper-button-next, .swiper-button-prev, .swiper-pagination').hide();
+        } else {
+            $('.swiper-button-next, .swiper-button-prev, .swiper-pagination').show();
+        }
+    }
+});
+
 /* ----------------------------------------------- */
 /* Slick Slider */
 /* ----------------------------------------------- */

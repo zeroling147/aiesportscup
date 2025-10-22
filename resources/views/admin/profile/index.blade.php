@@ -99,9 +99,15 @@
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <label class="form-label">{{__('Profile Picture')}}</label>
-                                        <input type="file" name="image" id="upload" 
-                                               class="form-control @error('image') is-invalid @enderror" 
-                                               accept="image/*" onchange="previewImage(this)">
+                                        <div class="custom-file-upload">
+                                            <input type="file" name="image" id="upload" 
+                                                   class="form-control d-none @error('image') is-invalid @enderror" 
+                                                   accept="image/*" onchange="previewImage(this)">
+                                            <button type="button" class="btn btn-outline-primary w-100" id="profileUploadBtn">
+                                                <i class="fas fa-upload me-2"></i>Choose File
+                                            </button>
+                                            <small class="text-muted mt-1 d-block" id="profileFileName">No file selected</small>
+                                        </div>
                                         @error('image')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
@@ -191,10 +197,37 @@ function previewImage(input) {
         };
         reader.readAsDataURL(input.files[0]);
         
+        // Update file name display
+        const file = input.files[0];
+        document.getElementById('profileFileName').textContent = file.name;
+        document.getElementById('profileUploadBtn').innerHTML = '<i class="fas fa-check me-2"></i>File Selected';
+        document.getElementById('profileUploadBtn').classList.remove('btn-outline-primary');
+        document.getElementById('profileUploadBtn').classList.add('btn-success');
+        
         // Upload the image immediately after preview
         uploadPhoto(input.files[0], 'profile');
     }
 }
+
+// Custom File Upload Handler
+document.getElementById('profileUploadBtn').addEventListener('click', function() {
+    document.getElementById('upload').click();
+});
+
+document.getElementById('upload').addEventListener('change', function() {
+    const file = this.files[0];
+    if (file) {
+        document.getElementById('profileFileName').textContent = file.name;
+        document.getElementById('profileUploadBtn').innerHTML = '<i class="fas fa-check me-2"></i>File Selected';
+        document.getElementById('profileUploadBtn').classList.remove('btn-outline-primary');
+        document.getElementById('profileUploadBtn').classList.add('btn-success');
+    } else {
+        document.getElementById('profileFileName').textContent = 'No file selected';
+        document.getElementById('profileUploadBtn').innerHTML = '<i class="fas fa-upload me-2"></i>Choose File';
+        document.getElementById('profileUploadBtn').classList.remove('btn-success');
+        document.getElementById('profileUploadBtn').classList.add('btn-outline-primary');
+    }
+});
 
 // Cover photo upload handler
 document.getElementById('cover_photo').addEventListener('change', function() {

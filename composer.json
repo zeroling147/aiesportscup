@@ -10,7 +10,7 @@
         "kreait/laravel-firebase": "^5.10",
         "laravel/framework": "^11.31",
         "laravel/sanctum": "*",
-        "laravel/socialite": "^5.18",
+        "laravel/socialite": "^5.23",
         "laravel/tinker": "^2.9",
         "spatie/laravel-permission": "^6.10",
         "stripe/stripe-php": "^16.4",

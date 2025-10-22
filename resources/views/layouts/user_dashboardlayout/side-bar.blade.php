@@ -178,6 +178,15 @@
                         <span class="menu-title">{{ __('Portfolio') }}</span>
                     </a>
                 </li>
+                
+                <li class="{{ Request::routeIs('dashboard.courses.*') ? 'active' : '' }}">
+                    <a href="{{ route('dashboard.courses.index') }}">
+                        <span class="sidebar-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </span>
+                        <span class="menu-title">{{ __('My Courses') }}</span>
+                    </a>
+                </li>
             </ul>
         </div>
         

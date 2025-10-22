@@ -10,7 +10,7 @@
         </div>
         
         <h2 class="mb-3">Congratulations!</h2>
-        <p class="lead mb-4">Bracktix has been successfully installed on your server.</p>
+<p class="lead mb-4">AI ESPORTS MASTERCUP has been successfully installed on your server.</p>
         
         <div class="alert alert-success mb-4">
             <div class="d-flex">
@@ -57,4 +57,4 @@
             <p class="mb-0">For security reasons, the installer will be disabled now that installation is complete. If you need to run the installer again, you'll need to reset the <code>IS_INSTALLED</code> value in your <code>.env</code> file.</p>
         </div>
     </div>
-@endsection 
+@endsection

@@ -80,6 +80,30 @@
                                 <i class="fab fa-twitch"></i> Twitch
                             </a>
                         @endif
+
+                        @if($team->youtube ?? false)
+                            <a href="{{ $team->youtube }}" class="social-link youtube">
+                                <i class="fab fa-youtube"></i> YouTube
+                            </a>
+                        @endif
+
+                        @if($team->instagram ?? false)
+                            <a href="{{ $team->instagram }}" class="social-link instagram">
+                                <i class="fab fa-instagram"></i> Instagram
+                            </a>
+                        @endif
+
+                        @if($team->facebook ?? false)
+                            <a href="{{ $team->facebook }}" class="social-link facebook">
+                                <i class="fab fa-facebook"></i> Facebook
+                            </a>
+                        @endif
+
+                        @if($team->website ?? false)
+                            <a href="{{ $team->website }}" class="social-link website">
+                                <i class="fas fa-globe"></i> Website
+                            </a>
+                        @endif
                     </div>
                 </div>
             </div>

@@ -97,7 +97,7 @@
                         </div>
 
                         <div class="col-md-8">
-                            <form id="editTeamForm" method="post" enctype="multipart/form-data">
+                            <form id="editTeamForm" method="post" action="{{ route('dashboard.updateTeam') }}" enctype="multipart/form-data">
                                 @csrf
                                 <meta name="csrf-token" content="{{ csrf_token() }}">
                                 <input type="hidden" name="team_id" value="{{ $team_id }}">
@@ -142,6 +142,79 @@
                                     </label>
                                     <input type="file" class="form-control" id="teamlogo" name="teamlogo" accept="image/*">
                                     <div class="form-text"><i class="fas fa-info-circle me-1"></i> Upload a square image for best results (PNG or JPG)</div>
+                                </div>
+
+                                <!-- Social Media Section -->
+                                <div class="card mb-4">
+                                    <div class="card-header bg-light">
+                                        <h6 class="mb-0"><i class="fas fa-share-alt me-2 text-primary"></i> Social Media Links</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group mb-3">
+                                                    <label for="discord" class="form-label">
+                                                        <i class="fab fa-discord me-1 text-primary"></i> Discord
+                                                    </label>
+                                                    <input type="url" class="form-control" id="discord" name="discord" value="{{ $teamdetails->discord }}" placeholder="https://discord.gg/...">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group mb-3">
+                                                    <label for="twitter" class="form-label">
+                                                        <i class="fab fa-twitter me-1 text-primary"></i> Twitter
+                                                    </label>
+                                                    <input type="url" class="form-control" id="twitter" name="twitter" value="{{ $teamdetails->twitter }}" placeholder="https://twitter.com/...">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group mb-3">
+                                                    <label for="twitch" class="form-label">
+                                                        <i class="fab fa-twitch me-1 text-primary"></i> Twitch
+                                                    </label>
+                                                    <input type="url" class="form-control" id="twitch" name="twitch" value="{{ $teamdetails->twitch }}" placeholder="https://twitch.tv/...">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group mb-3">
+                                                    <label for="youtube" class="form-label">
+                                                        <i class="fab fa-youtube me-1 text-primary"></i> YouTube
+                                                    </label>
+                                                    <input type="url" class="form-control" id="youtube" name="youtube" value="{{ $teamdetails->youtube }}" placeholder="https://youtube.com/...">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group mb-3">
+                                                    <label for="instagram" class="form-label">
+                                                        <i class="fab fa-instagram me-1 text-primary"></i> Instagram
+                                                    </label>
+                                                    <input type="url" class="form-control" id="instagram" name="instagram" value="{{ $teamdetails->instagram }}" placeholder="https://instagram.com/...">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group mb-3">
+                                                    <label for="facebook" class="form-label">
+                                                        <i class="fab fa-facebook me-1 text-primary"></i> Facebook
+                                                    </label>
+                                                    <input type="url" class="form-control" id="facebook" name="facebook" value="{{ $teamdetails->facebook }}" placeholder="https://facebook.com/...">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group mb-3">
+                                                    <label for="website" class="form-label">
+                                                        <i class="fas fa-globe me-1 text-primary"></i> Website
+                                                    </label>
+                                                    <input type="url" class="form-control" id="website" name="website" value="{{ $teamdetails->website }}" placeholder="https://yourteamwebsite.com">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
 
                                 <div class="d-flex justify-content-between mt-4">

@@ -257,14 +257,14 @@
                 }
             });
             
-            // 设置全局AJAX CSRF token
+            // Set global AJAX CSRF token
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
 
-            // 初始化拖拽排序功能
+            // Initialize drag and drop sorting functionality
             $("#sortableBanners").sortable({
                 handle: '.banner-sort-handle',
                 placeholder: 'sortable-placeholder',
@@ -272,12 +272,12 @@
                 cursor: 'move',
                 opacity: 0.8,
                 start: function(event, ui) {
-                    // 拖拽开始时的处理
+                    // Handle drag start
                     ui.placeholder.height(ui.item.height());
-                    console.log('开始拖拽横幅');
+                    console.log('Starting banner drag');
                 },
                 update: function(event, ui) {
-                    // 获取新的排序
+                    // Get new order
                     let ids = [];
                     $('#sortableBanners li').each(function() {
                         const id = $(this).data('id');
@@ -287,14 +287,14 @@
                     });
                     
                     if (ids.length === 0) {
-                        console.error('没有找到有效的横幅ID');
-                        showMessage('错误：未找到banner ID', 'error');
+                        console.error('No valid banner IDs found');
+                        showMessage('Error: Banner IDs not found', 'error');
                         return;
                     }
                     
-                    console.log('新的排序:', ids);
+                    console.log('New order:', ids);
                     
-                    // 显示加载状态
+                    // Show loading state
                     const loadingHtml = `
                         <div id="loading-overlay" style="
                             position: fixed;
@@ -312,39 +312,39 @@
                         ">
                             <div style="text-align: center;">
                                 <div class="spinner-border text-light mb-2" role="status"></div>
-                                <div>正在保存排序...</div>
+                                <div>Saving order...</div>
                             </div>
                         </div>
                     `;
                     $('body').append(loadingHtml);
                     
-                    // 获取CSRF令牌
+                    // Get CSRF token
                     const csrfToken = $('meta[name="csrf-token"]').attr('content');
                     const ajaxUrl = '{{ route("admin.banners.update-order") }}';
                     
                     if (!csrfToken) {
                         console.error('CSRF token not found');
-                        showMessage('错误：CSRF token未找到', 'error');
+                        showMessage('Error: CSRF token not found', 'error');
                         $('#loading-overlay').remove();
                         return;
                     }
                     
-                    console.log('AJAX请求详情:', {
+                    console.log('AJAX request details:', {
                         url: ajaxUrl,
                         ids: ids,
                         token: csrfToken.substring(0, 10) + '...',
                         method: 'POST'
                     });
                     
-                    // 添加详细的调试信息
-                    console.log('发送AJAX请求:', {
+                    // Add detailed debug information
+                    console.log('Sending AJAX request:', {
                         url: ajaxUrl,
                         csrfToken: csrfToken,
                         ids: ids,
                         timestamp: new Date().toISOString()
                     });
 
-                    // 发送AJAX请求
+                    // Send AJAX request
                     $.ajax({
                         url: ajaxUrl,
                         method: 'POST',
@@ -360,36 +360,36 @@
                             _token: csrfToken
                         },
                         beforeSend: function(xhr) {
-                            console.log('请求即将发送:', {
+                            console.log('Request about to be sent:', {
                                 headers: xhr.getAllResponseHeaders(),
                                 url: this.url,
                                 data: this.data
                             });
                         },
                         success: function(response, textStatus, xhr) {
-                            console.log('排序更新成功:', {
+                            console.log('Order update successful:', {
                                 response: response,
                                 textStatus: textStatus,
                                 status: xhr.status,
                                 responseHeaders: xhr.getAllResponseHeaders()
                             });
                             
-                            // 检查响应是否为JSON格式
+                            // Check if response is JSON format
                             if (typeof response === 'object' && response.success) {
-                                showMessage('排序已更新', 'success');
+                                showMessage('Order updated', 'success');
                             } else if (typeof response === 'string' && response.includes('login')) {
-                                // 检测到登录页面重定向
-                                showMessage('会话已过期，请重新登录', 'error');
+                                // Detect login page redirect
+                                showMessage('Session expired, please login again', 'error');
                                 setTimeout(function() {
                                     window.location.reload();
                                 }, 2000);
                             } else {
-                                showMessage('排序更新成功', 'success');
+                                showMessage('Order update successful', 'success');
                             }
                             $('#loading-overlay').remove();
                         },
                         error: function(xhr, status, error) {
-                            console.error('排序更新失败:', {
+                            console.error('Order update failed:', {
                                 status: xhr.status,
                                 statusText: xhr.statusText,
                                 responseText: xhr.responseText,
@@ -397,40 +397,40 @@
                                 url: ajaxUrl
                             });
                             
-                            let errorMessage = '排序更新失败';
+                            let errorMessage = 'Order update failed';
                             
-                            // 检查是否是重定向到登录页面
+                            // Check if redirected to login page
                             if (xhr.responseText && xhr.responseText.includes('login')) {
-                                errorMessage = '会话已过期，请重新登录';
+                                errorMessage = 'Session expired, please login again';
                                 setTimeout(function() {
                                     window.location.reload();
                                 }, 2000);
                             } else if (xhr.status === 419) {
-                                errorMessage = 'CSRF验证失败，请刷新页面重试';
+                                errorMessage = 'CSRF verification failed, please refresh and try again';
                             } else if (xhr.status === 404) {
-                                errorMessage = '请求的接口不存在，请检查路由配置';
+                                errorMessage = 'Requested endpoint does not exist, please check route configuration';
                             } else if (xhr.status === 302) {
-                                errorMessage = '会话已过期，正在重新加载页面...';
+                                errorMessage = 'Session expired, reloading page...';
                                 setTimeout(function() {
                                     window.location.reload();
                                 }, 1000);
                             } else if (xhr.responseJSON && xhr.responseJSON.message) {
                                 errorMessage = xhr.responseJSON.message;
                             } else if (xhr.status === 0) {
-                                errorMessage = '网络连接失败，请检查网络连接';
+                                errorMessage = 'Network connection failed, please check your connection';
                             }
                             
                             showMessage(errorMessage, 'error');
                             $('#loading-overlay').remove();
                             
-                            // 恢复原始排序
+                            // Restore original order
                             $("#sortableBanners").sortable('cancel');
                         }
                     });
                 }
             });
             
-            // 显示消息的辅助函数
+            // Helper function to display messages
             function showMessage(message, type = 'info') {
                 const alertClass = type === 'success' ? 'alert-success' : 
                                  type === 'error' ? 'alert-danger' : 'alert-info';
@@ -451,7 +451,7 @@
                 
                 $('body').append(messageHtml);
                 
-                // 3秒后自动消失
+                // Auto-hide after 3 seconds
                 setTimeout(function() {
                     $('.alert').fadeOut(500, function() {
                         $(this).remove();

@@ -11,6 +11,11 @@ class Team extends Model
 {
     use HasFactory , SoftDeletes;
     protected $guarded = [];
+    
+    protected $fillable = [
+        'name', 'about', 'logo', 'game_id', 'captain',
+        'discord', 'twitter', 'twitch', 'youtube', 'instagram', 'facebook', 'website'
+    ];
     public function getTeamDetails($team_id,$user_id)
     {
         $team = $this->where('id',$team_id)->first();

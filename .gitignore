@@ -46,8 +46,7 @@ public/uploads
 ehthumbs.db
 Thumbs.db
 
-# Purchase code and sensitive files
-purchase_code.txt
+# Sensitive files
 
 # Test files and debug files
 test_*.php
@@ -83,3 +82,5 @@ check_users*.php
 debug_test.php
 test_create.php
 error_log
+config/firebase_credentials.json
+uploads/service-account-credentials.json

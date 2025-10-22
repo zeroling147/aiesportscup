@@ -511,6 +511,89 @@
     font-size: 0.875rem;
 }
 
+/* Modern Google Button Styles - High Priority Override */
+.auth-footer .social-login a.btn-google-modern {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    padding: 12px 24px !important;
+    background: #ffffff !important;
+    border: 1px solid #dadce0 !important;
+    border-radius: 8px !important;
+    color: #3c4043 !important;
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+    min-width: 240px !important;
+    height: 48px !important;
+    width: auto !important;
+}
+
+.auth-footer .social-login a.btn-google-modern:hover {
+    background: #f8f9fa !important;
+    border-color: #c0c4c7 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+    color: #1f1f1f !important;
+    text-decoration: none !important;
+    transform: translateY(-2px) !important;
+}
+
+.auth-footer .social-login a.btn-google-modern:active {
+    background: #f1f3f4 !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(0) !important;
+    color: #1f1f1f !important;
+}
+
+.auth-footer .social-login a.btn-google-modern:visited {
+    color: #3c4043 !important;
+}
+
+.auth-footer .social-login a.btn-google-modern:link {
+    color: #3c4043 !important;
+}
+
+.auth-footer .social-login a.btn-google-modern .google-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.auth-footer .social-login a.btn-google-modern .google-text {
+    font-weight: 600 !important;
+    letter-spacing: 0.25px !important;
+    color: #3c4043 !important;
+}
+
+/* Dark mode support for Google button */
+@media (prefers-color-scheme: dark) {
+    .btn-google-modern {
+        background: #2d2d2d;
+        border-color: #5f6368;
+        color: #ffffff;
+    }
+    
+    .btn-google-modern:hover {
+        background: #353535;
+        border-color: #5f6368;
+        color: #ffffff;
+    }
+    
+    .btn-google-modern:active {
+        background: #404040;
+    }
+    
+    .google-text {
+        color: #ffffff;
+    }
+}
+
 .social-login {
     display: flex;
     justify-content: center;
@@ -518,18 +601,22 @@
 }
 
 .btn-social {
-    width: 3rem;
+    width: auto;
     height: 3rem;
-    border-radius: 50%;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 0.5rem;
+    padding: 0 1.5rem;
     border: none;
     background: var(--input-bg);
     color: var(--text-color);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     transition: all 0.3s ease;
     border: 1px solid var(--border-color);
+    text-decoration: none;
+    font-weight: 500;
 }
 
 .btn-social:hover {
@@ -537,6 +624,7 @@
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
     border-color: var(--accent-color);
     color: var(--accent-color);
+    text-decoration: none;
 }
 
 .btn-google:hover {
@@ -848,4 +936,4 @@
     0% { transform: rotate(0deg) scale(1); }
     50% { transform: rotate(180deg) scale(1.1); }
     100% { transform: rotate(360deg) scale(1); }
-} 
+}
